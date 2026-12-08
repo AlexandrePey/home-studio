@@ -121,8 +121,20 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* vyreko */
 .vy{grid-column:span 5;background:#1d1d1f;color:#fff;display:flex;flex-direction:column}
 .vy .label{color:#FF7900}.vy h2{color:#fff}
-.vy .box{border:2px solid #FF7900;border-radius:16px;padding:18px;margin-top:auto}
+.vy .sess{font-size:clamp(30px,4.2vh,44px);color:#FF7900;margin-bottom:6px}
+.vy .vsub{font-size:14px;opacity:.75}
+.vy ul{list-style:none;margin:clamp(6px,1.2vh,12px) 0;display:grid;gap:4px;overflow:hidden;min-height:0;flex:1}
+.vy li{display:flex;justify-content:space-between;gap:10px;font-size:14px;border-bottom:1px dashed rgba(255,255,255,.25);padding:3px 0}
+.vy li b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vy li span{opacity:.7;white-space:nowrap;font-family:"DM Mono",monospace;font-size:12px}
+.vy .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
 .vy .btn{background:#FF7900;color:#1d1d1f;border-color:#fff;box-shadow:3px 3px 0 #fff}
+.vy .btn.ghost{background:transparent;color:#fff}
+#dlgVy{width:min(1180px,94vw);height:90vh;max-height:90vh;padding:0;background:#1d1d1f;border-color:#FF7900;overflow:hidden}
+#dlgVy[open]{display:flex;flex-direction:column}
+#dlgVy header{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;color:#fff;border-bottom:2px solid #FF7900}
+#dlgVy header h2{font-size:24px;margin:0;color:#FF7900}
+#vyFrame{flex:1;width:100%;border:0;background:#111}
+.vyhide{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;border:0}
 
 /* footer + dialogs */
 .tools{margin-left:auto;display:flex;gap:8px}
@@ -224,14 +236,18 @@ dialog .acts{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
   <section class="card vy">
     <div class="label">VYREKO</div>
     <h2 class="disp">L'entraînement</h2>
-    <p style="opacity:.8;font-size:15px;max-width:420px">Ta séance du jour et ta série s'afficheront ici une fois VYREKO branché (prochaine étape).</p>
-    <div class="box"><a class="btn big" href="https://alexandrepey.github.io/vyreko/" target="_blank" rel="noopener">Ouvrir VYREKO ↗</a></div>
+    <div class="disp sess" id="vySess">…</div>
+    <div class="vsub" id="vySub">Lecture de ta séance dans VYREKO…</div>
+    <ul id="vyList"></ul>
+    <div class="acts"><button class="btn big" id="vyOpen" disabled>Détail des exercices</button><a class="btn big ghost" href="/vyreko/#aujourdhui" target="_blank" rel="noopener">Ouvrir VYREKO ↗</a></div>
   </section>
 </main>
 
 <div class="toast" id="toast"></div>
 
 <dialog id="dlgWind"><h2 class="disp">Vent · 12 prochaines heures</h2><p class="help">Rafales en km/h à Cabannes. Vert : vol OK · jaune : limite · rouge : non.</p><div class="hours" id="hours"></div><div class="acts"><button class="btn big" data-close>Fermer</button></div></dialog>
+
+<dialog id="dlgVy"><header><h2 class="disp">Séance du jour</h2><button class="btn" data-close style="background:#FF7900">Fermer ✕</button></header><iframe id="vyFrame" title="VYREKO, séance du jour"></iframe></dialog>
 
 <dialog id="dlgLi"><h2 class="disp">LinkedIn</h2><label for="liVal">Nombre d'abonnés aujourd'hui</label><input id="liVal" type="number" inputmode="numeric" min="0">
   <div class="acts"><button class="btn big" data-close>Annuler</button><button class="btn big" id="saveLi" style="background:var(--teal);color:var(--cream)">Enregistrer</button></div></dialog>
@@ -297,6 +313,7 @@ function summary() {
   const parts = [];
   if (state.posts != null) parts.push(state.posts ? `<b>${state.posts} publication${state.posts > 1 ? 's' : ''}</b> sort${state.posts > 1 ? 'ent' : ''} aujourd'hui` : 'aucune publication prévue aujourd\'hui');
   if (state.rel != null) parts.push(state.rel ? `<b>${state.rel} relance${state.rel > 1 ? 's' : ''}</b> à faire` : 'aucune relance en attente');
+  if (state.vy) parts.push(state.vy);
   if (state.drone) parts.push(state.drone);
   $('summary').innerHTML = parts.length ? parts.join(', ').replace(/^./, c => c.toUpperCase()) + '.' : 'Bonne journée de création.';
 }
@@ -469,7 +486,34 @@ $('saveCfg').addEventListener('click', () => {
 });
 document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => b.closest('dialog').close()));
 
-function loadAll() { loadWeather(); loadStats(); loadPosts(); loadIgPerso(); showLi(); loadPro(); }
+/* ---------- VYREKO (même site : on lit la vraie page « Aujourd'hui » de l'appli) ---------- */
+const VY_CSS = 'nav.tabs,#intro,#toast,.side-install{display:none!important} body{padding-left:0!important} main{max-width:900px!important;margin:0 auto!important}';
+function vyDoc() { try { return $('vyFrame').contentDocument; } catch (e) { return null; } }
+function vyStyle() { const d = vyDoc(); if (d && d.head && !d.getElementById('hsStyle')) { const s = d.createElement('style'); s.id = 'hsStyle'; s.textContent = VY_CSS; d.head.appendChild(s); } }
+function readVy(tries) {
+  tries = tries || 0; vyStyle();
+  const d = vyDoc(), h1 = d && d.querySelector('main h1');
+  if (!h1) { if (tries < 16) return setTimeout(() => readVy(tries + 1), 500);
+    $('vySess').textContent = 'VYREKO'; $('vySub').textContent = 'Ouvre VYREKO une fois sur ce PC (même navigateur) pour afficher ta séance ici.'; return; }
+  const name = h1.textContent.trim(), sub = (d.querySelector('main .sub') || {}).textContent || '';
+  const ex = [...d.querySelectorAll('main article.card .ex')].map(x => ({ n: (x.querySelector('h3') || {}).textContent || '', s: (x.querySelector('.dose b') || {}).textContent || '' })).filter(x => x.n);
+  $('vySess').textContent = name;
+  $('vySub').textContent = sub.trim();
+  $('vyList').innerHTML = ex.slice(0, 5).map(x => `<li><b>${esc(x.n)}</b><span>${esc(x.s)}</span></li>`).join('') + (ex.length > 5 ? `<li><b>+ ${ex.length - 5} autre${ex.length > 6 ? 's' : ''}</b><span></span></li>` : '');
+  const rest = /repos/i.test(name);
+  $('vyOpen').disabled = false; $('vyOpen').textContent = rest ? 'Voir le jour de repos' : 'Détail des exercices';
+  state.vy = rest ? 'jour de repos côté sport' : `séance « ${esc(name)} » au programme`;
+  summary();
+}
+function loadVy() {
+  const f = $('vyFrame'); if ($('dlgVy').open) return;
+  f.onload = () => { vyStyle(); setTimeout(readVy, 600); };
+  f.src = '/vyreko/#aujourdhui';
+}
+$('vyOpen').addEventListener('click', () => { vyStyle(); $('dlgVy').showModal(); });
+$('dlgVy').addEventListener('close', () => setTimeout(readVy, 300));
+
+function loadAll() { loadWeather(); loadStats(); loadPosts(); loadIgPerso(); showLi(); loadPro(); loadVy(); }
 $('refresh').addEventListener('click', () => { loadAll(); toast('Actualisé'); });
 function toggleFs() { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); else document.documentElement.requestFullscreen().catch(() => toast('Appuie sur F11 pour le plein écran')); }
 $('fsBtn').addEventListener('click', toggleFs);
