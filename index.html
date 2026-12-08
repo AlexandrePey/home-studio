@@ -764,6 +764,85 @@ dialog .acts{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
 :root[data-theme=g-ocean] .hero h1::after{background:#3BE8D0;box-shadow:0 0 12px #3BE8D0}
 :root[data-theme=g-ocean] .fol .num,:root[data-theme=g-ocean] .clock .t{color:#3BE8D0;text-shadow:0 0 16px rgba(59,232,208,.5)}
 :root[data-theme=g-ocean] .weather .ico path{fill:#0A3A5C}
+
+/* ================= ANIMATIONS SUPPLÉMENTAIRES (thèmes calmes) ================= */
+.bg .fx{display:none}
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes driftX{to{background-position:var(--fxw,1200px) 0}}
+@keyframes driftUp{to{background-position:0 calc(var(--fxh,900px) * -1)}}
+@keyframes driftDown{to{background-position:var(--fxdx,120px) var(--fxh,900px)}}
+@keyframes sweep{to{background-position:200% 0}}
+@keyframes hueShift{0%{background-position:0% 50%}100%{background-position:100% 50%}}
+
+/* Bureau 98 : nuages pastel qui traversent le bureau */
+[data-theme=bureau] .bg .fx{display:block;--fxw:1400px;opacity:.75;animation:driftX 70s linear infinite;
+  background-image:radial-gradient(ellipse 120px 40px at 200px 140px,#fff 60%,transparent 62%),radial-gradient(ellipse 80px 32px at 260px 120px,#fff 60%,transparent 62%),
+  radial-gradient(ellipse 150px 46px at 900px 380px,#fff 60%,transparent 62%),radial-gradient(ellipse 90px 34px at 980px 356px,#fff 60%,transparent 62%),
+  radial-gradient(ellipse 110px 38px at 560px 760px,#fff 60%,transparent 62%);background-size:1400px 900px}
+
+/* Monochrome : trame fine qui glisse très lentement */
+[data-theme=c-mono] .bg .fx{display:block;--fxw:600px;opacity:.6;animation:driftX 120s linear infinite;
+  background-image:radial-gradient(rgba(17,17,17,.09) 1px,transparent 1.5px);background-size:22px 22px}
+[data-theme=c-mono] .hero h1::after{animation:barPulse 3s ease-in-out infinite alternate}
+@keyframes barPulse{to{width:120px}}
+
+/* Bleu corporate : dégradé du bandeau qui bouge */
+:root[data-theme=c-bleu] .hero::before,:root[data-theme=c-widgets] .hero::before,:root[data-theme=c-widgets] .weather::before{content:"";position:absolute;inset:-60%;z-index:0;pointer-events:none;
+  background:radial-gradient(circle at center,rgba(255,255,255,.28),transparent 38%);animation:glowMove 9s ease-in-out infinite alternate}
+@keyframes glowMove{0%{transform:translate(-25%,-10%)}50%{transform:translate(15%,12%)}100%{transform:translate(30%,-12%)}}
+:root[data-theme=c-widgets] .weather>*{position:relative;z-index:1}
+
+/* Éditorial suisse : grille de mise en page qui défile */
+[data-theme=c-suisse] .bg .fx{display:block;--fxw:240px;opacity:1;animation:driftX 40s linear infinite;
+  background-image:linear-gradient(90deg,rgba(17,17,17,.1) 1px,transparent 1px);background-size:120px 100%}
+
+/* Widgets : dégradés vivants */
+
+
+/* Noir & Or : reflet doré qui passe sur le titre + poussière d'or */
+:root[data-theme=c-luxe] .hero h1{background:linear-gradient(100deg,#C9A45C 0%,#F6E7BF 45%,#C9A45C 60%,#8A6A2E 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sweep 6s linear infinite}
+[data-theme=c-luxe] .bg .fx{display:block;--fxh:900px;opacity:.7;animation:driftUp 40s linear infinite;
+  background-image:radial-gradient(1.5px 1.5px at 100px 200px,#E8D3A2,transparent),radial-gradient(1px 1px at 420px 80px,#C9A45C,transparent),radial-gradient(2px 2px at 760px 520px,#E8D3A2,transparent),radial-gradient(1px 1px at 1100px 300px,#C9A45C,transparent),radial-gradient(1.5px 1.5px at 1500px 700px,#E8D3A2,transparent);background-size:1600px 900px}
+
+/* Forêt : feuilles qui tombent */
+[data-theme=c-foret] .bg .fx{display:block;--fxh:900px;--fxdx:160px;opacity:.55;animation:driftDown 26s linear infinite;
+  background-image:radial-gradient(ellipse 7px 4px at 120px 60px,#B8862B 90%,transparent),radial-gradient(ellipse 6px 3px at 480px 300px,#4E7A5A 90%,transparent),
+  radial-gradient(ellipse 8px 4px at 860px 140px,#2F5D44 90%,transparent),radial-gradient(ellipse 6px 3px at 1200px 520px,#B8862B 90%,transparent),radial-gradient(ellipse 7px 4px at 1560px 260px,#4E7A5A 90%,transparent);background-size:1700px 900px}
+
+/* Far West : poussière portée par le vent */
+[data-theme=g-western] .bg .fx{display:block;--fxw:1600px;opacity:.6;animation:driftX 18s linear infinite;
+  background-image:radial-gradient(2px 1px at 80px 300px,rgba(139,94,52,.7),transparent),radial-gradient(3px 1.5px at 400px 620px,rgba(139,94,52,.6),transparent),radial-gradient(2px 1px at 760px 180px,rgba(139,94,52,.7),transparent),
+  radial-gradient(4px 2px at 1100px 760px,rgba(139,94,52,.5),transparent),radial-gradient(2px 1px at 1400px 420px,rgba(139,94,52,.7),transparent),radial-gradient(60px 6px at 900px 840px,rgba(181,69,42,.18),transparent);background-size:1600px 900px}
+
+/* Pixel 8-bit : nuages pixelisés + étoiles qui clignotent */
+[data-theme=g-pixel] .bg .fx{display:block;--fxw:-1600px;opacity:.5;animation:driftX 60s steps(200) infinite;
+  background-image:linear-gradient(#94B0C2,#94B0C2),linear-gradient(#94B0C2,#94B0C2),linear-gradient(#94B0C2,#94B0C2),linear-gradient(#73EFF7,#73EFF7),linear-gradient(#73EFF7,#73EFF7);
+  background-size:96px 24px,64px 24px,128px 32px,8px 8px,8px 8px;background-repeat:no-repeat;
+  background-position:200px 160px,232px 136px,900px 420px,600px 80px,1300px 260px}
+[data-theme=g-pixel] .hero h1{animation:pixBlink 1.2s steps(1) infinite}
+@keyframes pixBlink{50%{text-shadow:4px 4px 0 #EF7D57,8px 8px 0 #000}}
+
+/* Film noir : fumée qui monte */
+[data-theme=g-noir] .bg .fx{display:block;--fxh:900px;opacity:1;filter:blur(30px);animation:driftUp 50s linear infinite;
+  background-image:radial-gradient(ellipse 260px 120px at 300px 700px,rgba(255,255,255,.16),transparent 70%),radial-gradient(ellipse 200px 160px at 1200px 300px,rgba(255,255,255,.07),transparent 70%),radial-gradient(ellipse 320px 120px at 800px 100px,rgba(255,255,255,.06),transparent 70%);background-size:1600px 900px}
+
+/* Grimoire : lueur de bougie + braises */
+[data-theme=g-grimoire] .bg .vignette{display:block;background:radial-gradient(ellipse at 50% 35%,rgba(255,170,70,.16),transparent 55%);animation:candle 3.2s ease-in-out infinite alternate}
+@keyframes candle{0%{opacity:.7;transform:scale(1)}30%{opacity:1}60%{opacity:.8;transform:scale(1.03)}100%{opacity:1}}
+[data-theme=g-grimoire] .bg .fx{display:block;--fxh:900px;opacity:.8;animation:driftUp 22s linear infinite;
+  background-image:radial-gradient(2px 2px at 200px 800px,#FFB347,transparent),radial-gradient(1.5px 1.5px at 640px 500px,#FF8C3A,transparent),radial-gradient(2px 2px at 1080px 700px,#FFB347,transparent),radial-gradient(1.5px 1.5px at 1450px 400px,#FF8C3A,transparent);background-size:1600px 900px}
+
+/* Manga : lignes de vitesse qui tournent + trame qui pulse */
+:root[data-theme=g-manga] .hero{background:repeating-conic-gradient(from var(--ang) at 85% 50%,#fff 0 4deg,#0A0A0A 4deg 6deg)!important;animation:pop .5s both,speed 14s linear infinite}
+@keyframes speed{to{--ang:360deg}}
+[data-theme=g-manga] .bg .dots{animation:tone 2.5s ease-in-out infinite alternate}
+@keyframes tone{to{background-size:11px 11px}}
+
+/* Post-apo : poussière toxique + bandes de danger qui défilent */
+[data-theme=g-apo] .bg .fx{display:block;--fxw:1600px;opacity:.55;animation:driftX 30s linear infinite;
+  background-image:radial-gradient(2px 2px at 120px 220px,#9BC53D,transparent),radial-gradient(1.5px 1.5px at 520px 640px,#C8E66B,transparent),radial-gradient(3px 3px at 900px 300px,rgba(155,197,61,.6),transparent),radial-gradient(2px 2px at 1300px 760px,#9BC53D,transparent),radial-gradient(260px 80px at 800px 860px,rgba(155,197,61,.08),transparent);background-size:1600px 900px}
+[data-theme=g-apo] .card::after{background-size:28px 28px;animation:hazard 2s linear infinite}
+@keyframes hazard{to{background-position:28px 0}}
 </style>
 </head>
 <body>
@@ -781,6 +860,7 @@ dialog .acts{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
     <defs><filter id="drop" x="-5%" y="-20%" width="110%" height="140%"><feDropShadow dx="0" dy="-10" stdDeviation="10" flood-color="#2A1A14" flood-opacity=".25"/></filter></defs>
     <g style="stroke:var(--edge)" stroke-width="3" filter="url(#drop)" id="wavesFront"></g></svg></div>
   <div class="layer grid" data-depth="12"></div>
+  <div class="layer fx" data-depth="22"></div>
   <div class="layer dots" data-depth="4"></div>
   <div class="layer vignette"></div>
 </div>
