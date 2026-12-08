@@ -271,6 +271,92 @@ dialog .acts{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
 [data-theme=bureau] .vy::before{color:#FF7900}
 [data-theme=bureau] .vy .box{border-radius:4px}
 [data-theme=bureau] dialog{border-radius:6px}
+@font-face{font-family:"Bebas Neue";src:url("fonts/bebas-neue-latin-400-normal.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Bungee";src:url("fonts/bungee-latin-400-normal.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Abril Fatface";src:url("fonts/abril-fatface-latin-400-normal.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Fraunces";src:url("fonts/fraunces-latin-900-italic.woff2") format("woff2");font-weight:900;font-style:italic;font-display:swap}
+
+/* --- Pellicule (Kodak) --- */
+:root[data-theme=film]{--cream:#121110;--paper:#1C1B19;--ink:#121110;--edge:#000;--orange:#FFB800;--mustard:#FFB800;--teal:#2B2A27;--pink:#E4002B;--sky:#F2E6C9;
+  --line:0 solid transparent;--shadow:0 18px 36px -14px rgba(0,0,0,.8);--r:6px;--fd:"Bebas Neue",Impact,sans-serif;--g1:#2A2620;--g2:#231F1A;--g3:#1E1A16;--g4:#191613;--g5:#2A2620;--g6:#231F1A}
+[data-theme=film] body{color:#F2E6C9;background:#121110}
+[data-theme=film] .bg .l2,[data-theme=film] .bg .l3{display:none}
+[data-theme=film] .bg .dots{background-image:radial-gradient(rgba(242,230,201,.06) 1px,transparent 1px);background-size:5px 5px;animation:grain .4s steps(2) infinite}
+@keyframes grain{50%{transform:translate(-3px,2px)}}
+[data-theme=film] .card{color:#F2E6C9;padding-top:calc(clamp(14px,1.8vh,20px) + 14px);padding-bottom:calc(clamp(14px,1.8vh,20px) + 14px)}
+[data-theme=film] .card::before,[data-theme=film] .card::after{content:"";position:absolute;left:10px;right:10px;height:10px;pointer-events:none;
+  background:repeating-linear-gradient(90deg,rgba(0,0,0,.55) 0 12px,transparent 12px 22px);border-radius:2px}
+[data-theme=film] .card::before{top:6px}[data-theme=film] .card::after{bottom:6px}
+[data-theme=film] .followers::before,[data-theme=film] .followers::after{display:none}
+[data-theme=film] .hero{background:#FFB800;color:#121110}
+[data-theme=film] .hero h1{color:#E4002B;-webkit-text-stroke:0;text-shadow:none;font-size:clamp(56px,9vh,110px);letter-spacing:.02em}
+[data-theme=film] .sun{background:radial-gradient(circle,#121110 0 22%,#3a3a3a 22% 26%,#121110 26% 44%,#E4002B 44% 47%,#121110 47% 70%,#FFB800 70% 72%,#121110 72%);border:none}
+[data-theme=film] .pill,[data-theme=film] .btn,[data-theme=film] .go{border-color:currentColor;background:transparent;color:inherit}
+[data-theme=film] .tools .btn{box-shadow:none}
+[data-theme=film] .clock .t{color:#FFB800}[data-theme=film] .clock .d b{color:#E4002B;font-size:30px}
+[data-theme=film] .weather{background:#F2E6C9!important;color:#121110}
+[data-theme=film] .weather .pill{color:#121110}
+[data-theme=film] .app,[data-theme=film] .fol{background:#1C1B19!important;color:#F2E6C9!important}
+[data-theme=film] .app .logo{background:#FFB800!important;color:#121110!important;border:0!important}
+[data-theme=film] .apps .app:nth-child(4) .logo{background:#E4002B!important;color:#fff!important}
+[data-theme=film] .fol .num,[data-theme=film] .kpi .v,[data-theme=film] .vy .sess{font-size:clamp(46px,7.4vh,88px);line-height:.9}
+[data-theme=film] .ig1 .num{color:#E4002B}[data-theme=film] .ig2 .num{color:#FFB800}[data-theme=film] .li .num{color:#F2E6C9}
+[data-theme=film] .fol .net i{border-color:#F2E6C9}
+[data-theme=film] .kpi{background:#252320!important;border:0;color:#F2E6C9}
+[data-theme=film] .kpi:first-child .v{color:#FFB800}[data-theme=film] .kpi:last-child .v{color:#E4002B}
+[data-theme=film] .bar{border-color:#F2E6C9;background:transparent}[data-theme=film] .bar span{background:#FFB800}
+[data-theme=film] .post{background:#252320;border-color:#FFB800}[data-theme=film] .empty{border-color:rgba(242,230,201,.4)}
+[data-theme=film] .rel{border-bottom-color:rgba(242,230,201,.2)}[data-theme=film] .rel .dot{border-color:#F2E6C9}
+[data-theme=film] .today h2,[data-theme=film] .pro h2,[data-theme=film] .vy h2{font-size:clamp(28px,3.8vh,40px);letter-spacing:.03em}
+[data-theme=film] dialog{background:#1C1B19;color:#F2E6C9;border:2px solid #FFB800}
+
+/* --- Lavande (Provence) --- */
+:root[data-theme=lavande]{--cream:#F4EEF7;--paper:#FFFBF5;--ink:#2E2440;--edge:#2E2440;--orange:#D46A43;--mustard:#F2B632;--teal:#7A8B4A;--pink:#9C7BC9;--sky:#A9D3E8;
+  --fd:"Fraunces",Georgia,serif;--g1:#FFE6A6;--g2:#FFD978;--g3:#FFCB4D;--g4:#F2B632;--g5:#E3D4F2;--g6:#CDB6E8;--w1:#B79BDB;--w2:#9C7BC9;--w3:#7A8B4A;--w4:#7F5DB0}
+[data-theme=lavande] .disp{font-style:italic;font-weight:900;letter-spacing:-.01em}
+[data-theme=lavande] .hero{background:#9C7BC9;color:#fff}
+[data-theme=lavande] .hero h1{color:#FFF6DF;text-shadow:4px 4px 0 var(--ink)}
+[data-theme=lavande] .hero .pill{color:var(--ink)}
+[data-theme=lavande] .sun{background:repeating-radial-gradient(circle at center,#F2B632 0 34px,#FFE6A6 34px 68px,#D46A43 68px 102px,#FFFBF5 102px 136px)}
+[data-theme=lavande] .ig1{background:#CDB6E8}[data-theme=lavande] .li{background:#7A8B4A}
+[data-theme=lavande] .apps .app:nth-child(2){background:#7A8B4A!important}[data-theme=lavande] .apps .app:nth-child(4){background:#D46A43!important;color:#fff}
+
+[data-theme=lavande] .apps .app:nth-child(4) .logo,[data-theme=riviera] .apps .app:nth-child(4) .logo{color:var(--ink)}
+/* --- Memphis 80s --- */
+:root[data-theme=memphis]{--cream:#FFFFFF;--paper:#FFFFFF;--ink:#111;--edge:#111;--orange:#FF6B5A;--mustard:#FFD23F;--teal:#3BCEAC;--pink:#FF8FC8;--sky:#6EC3F4;
+  --line:3px solid #111;--r:4px;--fd:"Bungee",Impact,sans-serif;--g1:#FFD23F;--g2:#FFD23F;--g3:#FFD23F;--g4:#FFD23F;--g5:#6EC3F4;--g6:#6EC3F4}
+[data-theme=memphis] body{background:#fff}
+[data-theme=memphis] .bg .l2,[data-theme=memphis] .bg .l3,[data-theme=memphis] .bg .vignette{display:none}
+[data-theme=memphis] .bg .l1{opacity:.9}
+[data-theme=memphis] .bg .dots{background-image:
+  radial-gradient(#111 2px,transparent 2.5px),
+  linear-gradient(45deg,transparent 46%,#FF8FC8 46% 54%,transparent 54%),
+  linear-gradient(-45deg,transparent 46%,#3BCEAC 46% 54%,transparent 54%);
+  background-size:28px 28px,120px 120px,160px 160px;background-position:0 0,20px 40px,70px 10px;opacity:.55}
+[data-theme=memphis] .card{box-shadow:7px 7px 0 var(--sh,#111)}
+[data-theme=memphis] .hero{background:#6EC3F4;--sh:#FF8FC8}
+[data-theme=memphis] .hero h1{color:#FFD23F;-webkit-text-stroke:2px #111;text-shadow:5px 5px 0 #111;font-size:clamp(36px,6vh,72px)}
+[data-theme=memphis] .sun{background:repeating-conic-gradient(#111 0 10deg,#FFD23F 10deg 30deg);border:3px solid #111;animation:spinS 40s linear infinite}
+@keyframes spinS{to{transform:rotate(360deg)}}
+[data-theme=memphis] .clock{background:#111;--sh:#FFD23F}[data-theme=memphis] .clock .t{color:#3BCEAC}
+[data-theme=memphis] .weather{background:#FFD23F;--sh:#3BCEAC}
+[data-theme=memphis] .ig1{--sh:#6EC3F4}[data-theme=memphis] .ig2{--sh:#FF6B5A}[data-theme=memphis] .yt{--sh:#FF8FC8}[data-theme=memphis] .li{--sh:#FFD23F;background:#3BCEAC;color:#111}
+[data-theme=memphis] .today{--sh:#3BCEAC;background-image:repeating-linear-gradient(-45deg,transparent 0 14px,rgba(255,143,200,.18) 14px 16px)}
+[data-theme=memphis] .pro{--sh:#FFD23F}[data-theme=memphis] .vy{--sh:#FF7900}
+[data-theme=memphis] .app .logo{font-family:"Bungee";font-size:20px}
+[data-theme=memphis] .fol .num,[data-theme=memphis] .kpi .v{font-size:clamp(28px,4.2vh,46px)}
+[data-theme=memphis] .today h2,[data-theme=memphis] .pro h2,[data-theme=memphis] .vy h2{font-size:clamp(18px,2.5vh,26px)}
+
+/* --- Riviera 60s --- */
+:root[data-theme=riviera]{--cream:#F7F1E5;--paper:#FFFDF8;--ink:#14213D;--edge:#14213D;--orange:#E63946;--mustard:#F4C95D;--teal:#1D6FA5;--pink:#F28482;--sky:#8EC5E8;
+  --shadow:5px 5px 0 var(--ink);--fd:"Abril Fatface",Georgia,serif;--g1:#FCE9C0;--g2:#F9DB97;--g3:#F6CB6E;--g4:#F4C95D;--g5:#D6ECF8;--g6:#B5DCF2;--w1:#8EC5E8;--w2:#4D9DD0;--w3:#1D6FA5;--w4:#14213D}
+[data-theme=riviera] .hero{background:repeating-linear-gradient(180deg,#FFFDF8 0 22px,#1D6FA5 22px 44px)}
+[data-theme=riviera] .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#FFFDF8 0 48%,rgba(255,253,248,0) 70%);z-index:0}
+[data-theme=riviera] .hero h1{color:#E63946;-webkit-text-stroke:0;text-shadow:3px 3px 0 #14213D;font-size:clamp(44px,7.2vh,88px)}
+[data-theme=riviera] .sun{z-index:0!important;background:radial-gradient(circle,#F4C95D 0 38%,#E63946 38% 46%,transparent 46%);border:none;animation:none}
+[data-theme=riviera] .ig1{background:#F28482}[data-theme=riviera] .ig2{background:#F4C95D}[data-theme=riviera] .li{background:#1D6FA5}
+[data-theme=riviera] .apps .app:nth-child(2){background:#1D6FA5!important}[data-theme=riviera] .apps .app:nth-child(3){background:#F4C95D!important}[data-theme=riviera] .apps .app:nth-child(4){background:#E63946!important;color:#fff}
+[data-theme=riviera] .clock{background:#14213D}[data-theme=riviera] .clock .t{color:#F4C95D}[data-theme=riviera] .clock .d b{color:#F28482}
 </style>
 </head>
 <body>
@@ -375,7 +461,7 @@ dialog .acts{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
   <label for="cEpK">Espace Pro : clé secrète</label><input id="cEpK" type="password" autocomplete="off"><div class="help">Remplie toute seule si tu colles le lien d'installation.</div>
   <label for="cIgId">Instagram @alexandrepey_photographe : identifiant du compte (si Meta l'affiche)</label><input id="cIgId" inputmode="numeric" placeholder="ex. 17841400000000000">
   <label for="cIgTok">Instagram @alexandrepey_photographe : jeton d'accès</label><input id="cIgTok" type="password" autocomplete="off"><div class="help">Généré dans l'appli développeur Meta. Il se prolonge tout seul tant que tu ouvres le tableau de bord au moins une fois par mois.</div>
-  <label for="cTheme">Thème</label><select id="cTheme"><option value="pop">70s Pop (jour)</option><option value="nuit">70s Nuit</option><option value="synth">Synthwave 84</option><option value="bureau">Bureau 98</option></select><div class="help">Aperçu immédiat. « Annuler » revient au thème précédent.</div>
+  <label for="cTheme">Thème</label><select id="cTheme"><option value="pop">70s Pop (jour)</option><option value="nuit">70s Nuit</option><option value="synth">Synthwave 84</option><option value="bureau">Bureau 98</option><option value="film">Pellicule</option><option value="lavande">Lavande</option><option value="memphis">Memphis 80s</option><option value="riviera">Riviera 60s</option></select><div class="help">Aperçu immédiat. « Annuler » revient au thème précédent.</div>
   <div class="row"><div><label for="cOk">Drone OK jusqu'à (rafales km/h)</label><input id="cOk" type="number" min="5"></div><div><label for="cLim">Limite jusqu'à</label><input id="cLim" type="number" min="5"></div></div>
   <label for="cPlaf">Plafond annuel micro-entreprise (€)</label><input id="cPlaf" type="number" min="1000"><div class="help">Vérifie le montant de l'année sur urssaf.fr.</div>
   <div class="acts"><button class="btn big" data-close>Annuler</button><button class="btn big" id="saveCfg" style="background:var(--orange)">Enregistrer</button></div></dialog>
@@ -388,7 +474,7 @@ const LS = { get(k, d) { try { const v = localStorage.getItem('hs.' + k); return
 const EP_URL = 'https://script.google.com/macros/s/AKfycbyP8bYGyb6Idgt8nsQafi8XWnBNUaGNDmbtOG_ToAn4Zgc7yuu8T3nffC3RxOuMhg7wOg/exec'; // URL publique du serveur Espace Pro (déjà dans son dépôt)
 const DEF = { theme: 'pop', epUrl: EP_URL, epKey: '', igId: '', igTok: '', ok: 20, lim: 30, plafond: 77700 };
 let cfg = Object.assign({}, DEF, LS.get('cfg', {}));
-const THEME_COLOR = { pop: '#FF6A2B', nuit: '#1C120E', synth: '#12062A', bureau: '#6FA8A0' };
+const THEME_COLOR = { pop: '#FF6A2B', nuit: '#1C120E', synth: '#12062A', bureau: '#6FA8A0', film: '#121110', lavande: '#9C7BC9', memphis: '#FFFFFF', riviera: '#1D6FA5' };
 function applyTheme(t) { t = THEME_COLOR[t] ? t : 'pop'; if (t === 'pop') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = t;
   const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = THEME_COLOR[t]; }
 applyTheme(cfg.theme);
