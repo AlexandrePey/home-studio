@@ -452,6 +452,124 @@ dialog .acts{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
 :root[data-theme=c-suisse] .click:hover{transform:none;box-shadow:none;background:#F1F0EA!important}
 :root[data-theme=c-suisse] .vy{background:#111!important;padding-left:22px;padding-right:22px}
 :root[data-theme=c-suisse] .clock,:root[data-theme=c-suisse] .weather,:root[data-theme=c-suisse] .today,:root[data-theme=c-suisse] .pro{padding-left:4px!important;padding-right:4px!important}
+
+/* --- Aurora (verre clair) --- */
+:root[data-theme=c-aurora]{--bg:#EEF0FF;--paper:rgba(255,255,255,.58);--soft:rgba(255,255,255,.55);--text:#1E1B4B;--muted:#6366A8;--bd:rgba(255,255,255,.8);--accent:#7C3AED;--accent2:#0EA5E9;--up:#059669;--ink:#1E1B4B;
+  --blobs:block;--g1:#A78BFA;--g2:#C4B5FD;--g3:#F0ABFC;--g4:#F9A8D4;--g5:#67E8F9;--g6:#A5F3FC;--r:24px}
+:root[data-theme=c-aurora] .bg .l1 svg{filter:blur(70px);animation-duration:9s}
+:root[data-theme=c-aurora] .card{backdrop-filter:blur(24px) saturate(1.4);-webkit-backdrop-filter:blur(24px) saturate(1.4)}
+:root[data-theme=c-aurora] .hero h1{background:linear-gradient(90deg,#7C3AED,#DB2777,#0EA5E9);-webkit-background-clip:text;background-clip:text;color:transparent}
+:root[data-theme=c-aurora] .hero h1::after{background:linear-gradient(90deg,#7C3AED,#0EA5E9)}
+
+/* --- Widgets (façon téléphone) --- */
+:root[data-theme=c-widgets]{--bg:#E9E9EE;--paper:#FFFFFF;--soft:#F2F2F7;--text:#1C1C1E;--muted:#8E8E93;--bd:transparent;--accent:#0A84FF;--accent2:#FF9F0A;--up:#30D158;--ink:#1C1C1E;--r:28px;
+  --shadow:0 10px 30px -18px rgba(0,0,0,.35)}
+:root[data-theme=c-widgets] .card{border:0!important}
+:root[data-theme=c-widgets] .hero{background:linear-gradient(160deg,#FF9F0A,#FF375F)!important;color:#fff!important}
+:root[data-theme=c-widgets] .hero h1,:root[data-theme=c-widgets] .hero .sub,:root[data-theme=c-widgets] .hero .sub b{color:#fff}
+:root[data-theme=c-widgets] .hero h1::after{background:#fff}
+:root[data-theme=c-widgets] .hero .pill,:root[data-theme=c-widgets] .hero .btn{background:rgba(255,255,255,.22);border-color:transparent;color:#fff}
+:root[data-theme=c-widgets] .clock{background:#1C1C1E!important;color:#fff!important}
+:root[data-theme=c-widgets] .clock .t{color:#fff}
+:root[data-theme=c-widgets] .weather{background:linear-gradient(170deg,#2F80ED,#56CCF2)!important;color:#fff!important}
+:root[data-theme=c-widgets] .weather .temp{color:#fff}
+:root[data-theme=c-widgets] .app .logo{border:0!important;border-radius:14px}
+:root[data-theme=c-widgets] .apps .app:nth-child(2) .logo{background:#30D158!important;color:#fff!important}
+:root[data-theme=c-widgets] .apps .app:nth-child(3) .logo{background:#FFD60A!important;color:#1C1C1E!important}
+:root[data-theme=c-widgets] .apps .app:nth-child(4) .logo{background:#FF3B30!important;color:#fff!important}
+:root[data-theme=c-widgets] .kpi,:root[data-theme=c-widgets] .post,:root[data-theme=c-widgets] .pill,:root[data-theme=c-widgets] .btn{border-color:transparent;border-radius:16px}
+:root[data-theme=c-widgets] .empty{border-color:#D1D1D6;border-radius:16px}
+
+/* --- Noir & Or (luxe) --- */
+:root[data-theme=c-luxe]{--bg:#0C0B09;--paper:#14120F;--soft:#1B1814;--text:#EDE6D6;--muted:#9C9282;--bd:#2D2820;--accent:#C9A45C;--accent2:#E8D3A2;--up:#C9A45C;--ink:#EDE6D6;--r:4px;
+  --fd:"Abril Fatface",Georgia,serif;--shadow:0 20px 40px -24px rgba(0,0,0,.9)}
+:root[data-theme=c-luxe] .disp{font-weight:400;letter-spacing:.005em}
+:root[data-theme=c-luxe] .card{border-color:#2D2820!important;box-shadow:inset 0 0 0 1px rgba(201,164,92,.08),var(--shadow)}
+:root[data-theme=c-luxe] .hero{background:radial-gradient(ellipse at 80% 20%,#2A2216 0%,#14120F 60%)!important}
+:root[data-theme=c-luxe] .hero h1{color:#E8D3A2;font-size:clamp(40px,6.6vh,84px)}
+:root[data-theme=c-luxe] .hero h1::after{width:90px;height:1px;background:#C9A45C}
+:root[data-theme=c-luxe] .label{color:#C9A45C;letter-spacing:.22em}
+:root[data-theme=c-luxe] .clock .t,:root[data-theme=c-luxe] .weather .temp,:root[data-theme=c-luxe] .fol .num{color:#E8D3A2}
+:root[data-theme=c-luxe] .app .logo{background:transparent!important;border-color:#C9A45C!important;color:#C9A45C!important}
+:root[data-theme=c-luxe] .apps .app:nth-child(1) .logo{background:#FF7900!important;color:#0C0B09!important}
+:root[data-theme=c-luxe] .post .h{color:#0C0B09}
+:root[data-theme=c-luxe] .weather .ico path{fill:#2A251D}
+:root[data-theme=c-luxe] .click:hover{box-shadow:inset 0 0 0 1px #C9A45C,0 20px 40px -20px rgba(201,164,92,.35)}
+
+/* --- Terminal --- */
+:root[data-theme=c-term]{--bg:#050805;--paper:#0A100A;--soft:#0E160E;--text:#B8F5B0;--muted:#5E9A58;--bd:#1E3A1C;--accent:#39FF14;--accent2:#FFB000;--up:#39FF14;--ink:#B8F5B0;--r:2px;
+  --fd:"VT323",monospace;--fb:"Space Mono",monospace;--fm:"Space Mono",monospace;--shadow:0 0 0 1px rgba(57,255,20,.05),0 0 30px -12px rgba(57,255,20,.25)}
+:root[data-theme=c-term] body{text-shadow:0 0 6px rgba(57,255,20,.25)}
+:root[data-theme=c-term] .bg .dots{display:block;background-image:repeating-linear-gradient(180deg,rgba(57,255,20,.05) 0 1px,transparent 1px 3px);background-size:auto}
+:root[data-theme=c-term] .disp{font-weight:400;letter-spacing:0}
+:root[data-theme=c-term] .hero h1{color:#39FF14;font-size:clamp(46px,8vh,100px)}
+:root[data-theme=c-term] .hero h1::before{content:"> "}
+:root[data-theme=c-term] .hero h1::after{width:.5em;height:.85em;border-radius:0;display:inline-block;vertical-align:-.1em;margin:0 0 0 .1em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+:root[data-theme=c-term] .clock .t,:root[data-theme=c-term] .fol .num,:root[data-theme=c-term] .kpi .v,:root[data-theme=c-term] .weather .temp{color:#39FF14;font-size:clamp(46px,7vh,86px)}
+:root[data-theme=c-term] .clock .d b{color:#FFB000}
+:root[data-theme=c-term] .app .logo{background:transparent!important;color:#39FF14!important;border-color:#39FF14!important}
+:root[data-theme=c-term] .post .h{color:#050805}
+:root[data-theme=c-term] .weather .ico path{fill:#0E160E;stroke:#39FF14}:root[data-theme=c-term] .weather .ico circle{stroke:#39FF14}
+:root[data-theme=c-term] .vy{background:#0A100A!important;border-color:#FF7900!important}
+
+/* --- Forêt --- */
+:root[data-theme=c-foret]{--bg:#ECEFE7;--paper:#FBFBF7;--soft:#F2F4EC;--text:#1C2B22;--muted:#5F6F63;--bd:#D9DFD2;--accent:#2F5D44;--accent2:#B8862B;--up:#2F5D44;--ink:#1C2B22;--fd:"Fraunces",Georgia,serif}
+:root[data-theme=c-foret] .disp{font-style:italic;font-weight:900}
+:root[data-theme=c-foret] .hero{background:linear-gradient(135deg,#1F3A2E 0%,#2F5D44 60%,#4E7A5A 100%)!important;color:#F2EFE3!important}
+:root[data-theme=c-foret] .hero h1,:root[data-theme=c-foret] .hero .sub,:root[data-theme=c-foret] .hero .sub b{color:#F2EFE3}
+:root[data-theme=c-foret] .hero h1::after{background:#D9B45A}
+:root[data-theme=c-foret] .hero .pill,:root[data-theme=c-foret] .hero .btn{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25);color:#F2EFE3}
+:root[data-theme=c-foret] .hero::before{content:"";position:absolute;right:0;bottom:0;width:55%;height:70%;opacity:.35;
+  background:linear-gradient(135deg,transparent 49%,#0F2219 50%) 0 100%/60px 70px repeat-x,linear-gradient(225deg,transparent 49%,#0F2219 50%) 0 100%/60px 70px repeat-x}
+
+/* ================= DISPOSITIONS ================= */
+[data-layout] .wrap>.hero{grid-area:hero}[data-layout] .wrap>.side{grid-area:side}[data-layout] .wrap>.apps{grid-area:apps}[data-layout] .wrap>.followers{grid-area:fol}[data-layout] .wrap>.today{grid-area:today}[data-layout] .wrap>.pro{grid-area:pro}[data-layout] .wrap>.vy{grid-area:vy}
+/* Colonne : une colonne d'accueil à gauche, les données à droite */
+[data-layout=colonne] .wrap{grid-template-areas:
+  "hero hero hero hero apps apps apps apps apps apps apps apps"
+  "side side side side fol fol fol fol fol fol fol fol"
+  "today today today today pro pro pro pro vy vy vy vy";
+  grid-template-rows:minmax(0,1fr) minmax(0,1.05fr) minmax(0,1.25fr)}
+[data-layout=colonne] .apps{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
+[data-layout=colonne] .hero h1{font-size:clamp(34px,5vh,60px)}
+[data-layout=colonne] .sun{width:clamp(220px,34vh,360px);height:clamp(220px,34vh,360px);right:-22%;bottom:-40%}
+[data-layout=colonne] .pro .kpis{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}[data-layout=colonne] .pro .kpi:nth-child(2){display:none}
+/* Mosaïque : façon « bento », raccourcis en colonne à droite */
+[data-layout=mosaique] .wrap{grid-template-areas:
+  "side side side hero hero hero hero hero hero apps apps apps"
+  "side side side fol fol fol fol fol fol apps apps apps"
+  "today today today fol fol fol fol fol fol apps apps apps"
+  "pro pro pro pro pro pro vy vy vy vy vy vy";
+  grid-template-rows:minmax(0,1.1fr) minmax(0,.55fr) minmax(0,.55fr) minmax(0,1.25fr)}
+[data-layout=mosaique] .apps{grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(4,minmax(0,1fr))}
+[data-layout=mosaique] .followers{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:clamp(10px,1.4vh,16px)}
+[data-layout=mosaique] .fol{flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:14px;row-gap:2px;padding:12px 16px}
+[data-layout=mosaique] .fol .handle,[data-layout=mosaique] .fol .src{display:none}
+[data-layout=mosaique] .fol .net{width:100%}
+[data-layout=mosaique] .fol .num{margin:0;font-size:clamp(28px,4vh,44px)}
+[data-layout=mosaique] .side{grid-template-rows:minmax(0,1fr) minmax(0,1.3fr)}
+[data-layout=mosaique] .weather{flex-wrap:wrap;align-content:center}
+[data-layout=mosaique] .weather .drone{margin-left:0}
+[data-layout=mosaique] .today{overflow:hidden}
+/* Bandeau : accueil fin en haut, chiffres en grand */
+[data-layout=bandeau] .wrap{grid-template-areas:
+  "hero hero hero hero hero hero side side side side side side"
+  "apps apps apps apps apps apps apps apps apps apps apps apps"
+  "fol fol fol fol fol fol fol fol fol fol fol fol"
+  "today today today today pro pro pro pro vy vy vy vy";
+  grid-template-rows:minmax(0,.62fr) auto minmax(0,.85fr) minmax(0,1.25fr)}
+[data-layout=bandeau] .hero{flex-direction:row;align-items:center;gap:20px;padding-top:clamp(10px,1.6vh,18px);padding-bottom:clamp(10px,1.6vh,18px)}
+[data-layout=bandeau] .hero .top{position:absolute!important;top:10px;right:14px;left:auto;z-index:2}[data-layout=bandeau] .hero .top .pill{display:none}
+[data-layout=bandeau] .hero h1{font-size:clamp(30px,4.6vh,56px)}
+[data-layout=bandeau] .hero h1::after{display:none}
+[data-layout=bandeau] .hero .sub{margin-top:4px}
+[data-layout=bandeau] .side{grid-template-rows:none;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
+[data-layout=bandeau] .sun{width:clamp(200px,30vh,320px);height:clamp(200px,30vh,320px);right:-6%;bottom:-55%}
+[data-layout=bandeau] .fol .num{font-size:clamp(40px,6.4vh,76px)}
+[data-layout=bandeau] .pro .kpis{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}[data-layout=bandeau] .pro .kpi:nth-child(2){display:none}
+[data-layout=bandeau] .heroTools{display:flex}
+.heroTools{display:none;gap:8px;margin-left:auto;position:relative;z-index:1}
 </style>
 </head>
 <body>
@@ -556,7 +674,8 @@ dialog .acts{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
   <label for="cEpK">Espace Pro : clé secrète</label><input id="cEpK" type="password" autocomplete="off"><div class="help">Remplie toute seule si tu colles le lien d'installation.</div>
   <label for="cIgId">Instagram @alexandrepey_photographe : identifiant du compte (si Meta l'affiche)</label><input id="cIgId" inputmode="numeric" placeholder="ex. 17841400000000000">
   <label for="cIgTok">Instagram @alexandrepey_photographe : jeton d'accès</label><input id="cIgTok" type="password" autocomplete="off"><div class="help">Généré dans l'appli développeur Meta. Il se prolonge tout seul tant que tu ouvres le tableau de bord au moins une fois par mois.</div>
-  <label for="cTheme">Thème</label><select id="cTheme"><optgroup label="Rétro"><option value="pop">70s Pop (jour)</option><option value="nuit">70s Nuit</option><option value="synth">Synthwave 84</option><option value="bureau">Bureau 98</option><option value="film">Pellicule</option><option value="lavande">Lavande</option><option value="memphis">Memphis 80s</option><option value="riviera">Riviera 60s</option></optgroup><optgroup label="Corporate"><option value="c-mono">Monochrome</option><option value="c-bleu">Bleu corporate</option><option value="c-verre">Verre bordeaux</option><option value="c-ardoise">Ardoise (sombre)</option><option value="c-suisse">Éditorial suisse</option></optgroup></select><div class="help">Aperçu immédiat. « Annuler » revient au thème précédent.</div>
+  <label for="cTheme">Thème</label><select id="cTheme"><optgroup label="Rétro"><option value="pop">70s Pop (jour)</option><option value="nuit">70s Nuit</option><option value="synth">Synthwave 84</option><option value="bureau">Bureau 98</option><option value="film">Pellicule</option><option value="lavande">Lavande</option><option value="memphis">Memphis 80s</option><option value="riviera">Riviera 60s</option></optgroup><optgroup label="Corporate"><option value="c-mono">Monochrome</option><option value="c-bleu">Bleu corporate</option><option value="c-verre">Verre bordeaux</option><option value="c-ardoise">Ardoise (sombre)</option><option value="c-suisse">Éditorial suisse</option><option value="c-aurora">Aurora</option><option value="c-widgets">Widgets</option><option value="c-luxe">Noir &amp; Or</option><option value="c-term">Terminal</option><option value="c-foret">Forêt</option></optgroup></select><label for="cLayout">Disposition</label><select id="cLayout"><option value="classique">Classique</option><option value="colonne">Colonne d'accueil à gauche</option><option value="mosaique">Mosaïque</option><option value="bandeau">Bandeau en haut, chiffres en grand</option></select>
+  <div class="help">Aperçu immédiat. « Annuler » revient au réglage précédent.</div>
   <div class="row"><div><label for="cOk">Drone OK jusqu'à (rafales km/h)</label><input id="cOk" type="number" min="5"></div><div><label for="cLim">Limite jusqu'à</label><input id="cLim" type="number" min="5"></div></div>
   <label for="cPlaf">Plafond annuel micro-entreprise (€)</label><input id="cPlaf" type="number" min="1000"><div class="help">Vérifie le montant de l'année sur urssaf.fr.</div>
   <div class="acts"><button class="btn big" data-close>Annuler</button><button class="btn big" id="saveCfg" style="background:var(--orange)">Enregistrer</button></div></dialog>
@@ -567,9 +686,11 @@ const $ = id => document.getElementById(id);
 const LS = { get(k, d) { try { const v = localStorage.getItem('hs.' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
              set(k, v) { try { localStorage.setItem('hs.' + k, JSON.stringify(v)); } catch (e) {} } };
 const EP_URL = 'https://script.google.com/macros/s/AKfycbyP8bYGyb6Idgt8nsQafi8XWnBNUaGNDmbtOG_ToAn4Zgc7yuu8T3nffC3RxOuMhg7wOg/exec'; // URL publique du serveur Espace Pro (déjà dans son dépôt)
-const DEF = { theme: 'pop', epUrl: EP_URL, epKey: '', igId: '', igTok: '', ok: 20, lim: 30, plafond: 77700 };
+const DEF = { theme: 'pop', layout: 'classique', epUrl: EP_URL, epKey: '', igId: '', igTok: '', ok: 20, lim: 30, plafond: 77700 };
 let cfg = Object.assign({}, DEF, LS.get('cfg', {}));
-const THEME_COLOR = { pop: '#FF6A2B', nuit: '#1C120E', synth: '#12062A', bureau: '#6FA8A0', film: '#121110', lavande: '#9C7BC9', memphis: '#FFFFFF', riviera: '#1D6FA5', 'c-mono': '#F5F5F4', 'c-bleu': '#1F5EFF', 'c-verre': '#8E1B3A', 'c-ardoise': '#0B0D12', 'c-suisse': '#E10600' };
+const THEME_COLOR = { pop: '#FF6A2B', nuit: '#1C120E', synth: '#12062A', bureau: '#6FA8A0', film: '#121110', lavande: '#9C7BC9', memphis: '#FFFFFF', riviera: '#1D6FA5', 'c-mono': '#F5F5F4', 'c-bleu': '#1F5EFF', 'c-verre': '#8E1B3A', 'c-ardoise': '#0B0D12', 'c-suisse': '#E10600', 'c-aurora': '#7C3AED', 'c-widgets': '#E9E9EE', 'c-luxe': '#0C0B09', 'c-term': '#050805', 'c-foret': '#1F3A2E' };
+function applyLayout(l) { if (!l || l === 'classique') delete document.documentElement.dataset.layout; else document.documentElement.dataset.layout = l; }
+applyLayout(cfg.layout);
 function applyTheme(t) { t = THEME_COLOR[t] ? t : 'pop'; if (t === 'pop') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = t;
   if (t.startsWith('c-')) document.documentElement.dataset.corp = '1'; else delete document.documentElement.dataset.corp;
   const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = THEME_COLOR[t]; }
@@ -790,11 +911,12 @@ $('rels').addEventListener('click', async e => {
 /* ---------- settings ---------- */
 $('openCfg').addEventListener('click', () => {
   $('cEp').value = cfg.epUrl; $('cEpK').value = cfg.epKey; $('cIgId').value = cfg.igId || ''; $('cIgTok').value = cfg.igTok;
-  $('cTheme').value = cfg.theme || 'pop';
+  $('cTheme').value = cfg.theme || 'pop'; $('cLayout').value = cfg.layout || 'classique';
   $('cOk').value = cfg.ok; $('cLim').value = cfg.lim; $('cPlaf').value = cfg.plafond; $('dlgCfg').showModal();
 });
 $('cTheme').addEventListener('change', () => applyTheme($('cTheme').value));
-$('dlgCfg').addEventListener('close', () => applyTheme(cfg.theme));
+$('cLayout').addEventListener('change', () => applyLayout($('cLayout').value));
+$('dlgCfg').addEventListener('close', () => { applyTheme(cfg.theme); applyLayout(cfg.layout); });
 $('cEp').addEventListener('input', () => {
   const v = $('cEp').value.trim(), m = v.match(/#(.*)$/); if (!m) return;
   const q = new URLSearchParams(m[1]); if (q.get('k')) $('cEpK').value = q.get('k'); $('cEp').value = q.get('u') || EP_URL;
@@ -803,7 +925,7 @@ $('saveCfg').addEventListener('click', () => {
   let url = $('cEp').value.trim();
   const m = url.match(/#(.*)$/); if (m) { const q = new URLSearchParams(m[1]); if (q.get('k')) $('cEpK').value = q.get('k'); url = q.get('u') || ''; }
   if (!/^https:\/\/script\.google(usercontent)?\.com\//.test(url)) url = EP_URL;
-  cfg = Object.assign(cfg, { theme: $('cTheme').value, epUrl: url || EP_URL, epKey: $('cEpK').value.trim(), igId: $('cIgId').value.replace(/\D/g, ''), igTokAt: $('cIgTok').value.trim() !== cfg.igTok ? Date.now() : cfg.igTokAt, igTok: $('cIgTok').value.trim(),
+  cfg = Object.assign(cfg, { theme: $('cTheme').value, layout: $('cLayout').value, epUrl: url || EP_URL, epKey: $('cEpK').value.trim(), igId: $('cIgId').value.replace(/\D/g, ''), igTokAt: $('cIgTok').value.trim() !== cfg.igTok ? Date.now() : cfg.igTokAt, igTok: $('cIgTok').value.trim(),
     ok: +$('cOk').value || DEF.ok, lim: Math.max(+$('cLim').value || DEF.lim, +$('cOk').value || DEF.ok), plafond: +$('cPlaf').value || DEF.plafond });
   LS.set('cfg', cfg); $('dlgCfg').close(); toast('Réglages enregistrés'); loadAll();
 });
