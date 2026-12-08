@@ -460,8 +460,9 @@ $('cEp').addEventListener('input', () => {
   const q = new URLSearchParams(m[1]); if (q.get('k')) $('cEpK').value = q.get('k'); $('cEp').value = q.get('u') || EP_URL;
 });
 $('saveCfg').addEventListener('click', () => {
-  const url = $('cEp').value.trim();
-  if (url && !/^https:\/\/script\.google(usercontent)?\.com\//.test(url)) { toast('L\'URL du serveur doit commencer par https://script.google.com/'); return; }
+  let url = $('cEp').value.trim();
+  const m = url.match(/#(.*)$/); if (m) { const q = new URLSearchParams(m[1]); if (q.get('k')) $('cEpK').value = q.get('k'); url = q.get('u') || ''; }
+  if (!/^https:\/\/script\.google(usercontent)?\.com\//.test(url)) url = EP_URL;
   cfg = Object.assign(cfg, { epUrl: url || EP_URL, epKey: $('cEpK').value.trim(), igId: $('cIgId').value.trim(), igTok: $('cIgTok').value.trim(),
     ok: +$('cOk').value || DEF.ok, lim: Math.max(+$('cLim').value || DEF.lim, +$('cOk').value || DEF.ok), plafond: +$('cPlaf').value || DEF.plafond });
   LS.set('cfg', cfg); $('dlgCfg').close(); toast('Réglages enregistrés'); loadAll();
