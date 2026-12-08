@@ -676,6 +676,94 @@ dialog .acts{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
 :root[data-theme=g-grimoire] .label{color:#7A1E1E}
 :root[data-theme=g-grimoire] .bar span{background:linear-gradient(90deg,#7A1E1E,#B33A2A)}
 :root[data-theme=g-grimoire] .vy{background:#1F1710!important;border-color:#B48A45!important}
+
+/* --- Horreur --- */
+:root[data-theme=g-horreur]{--bg:#070405;--paper:#120A0B;--soft:#1A0E10;--text:#E9DADA;--muted:#8E6B6E;--bd:#3A1418;--accent:#B3001B;--accent2:#E9DADA;--up:#E9DADA;--ink:#E9DADA;--fd:"Abril Fatface",Georgia,serif;--r:2px;
+  --blobs:block;--g1:#3A0006;--g2:#24000A;--g3:#3A0006;--g4:#160004;--g5:#24000A;--g6:#160004}
+:root[data-theme=g-horreur] .bg .l1 svg{filter:blur(80px)}
+:root[data-theme=g-horreur] .bg .vignette{display:block;background:radial-gradient(ellipse at 50% 45%,transparent 30%,rgba(0,0,0,.85) 100%);animation:flicker 7s steps(1) infinite}
+@keyframes flicker{0%,100%{opacity:1}41%{opacity:.6}42%{opacity:1}77%{opacity:.75}78%{opacity:1}}
+:root[data-theme=g-horreur] .disp{font-weight:400}
+:root[data-theme=g-horreur] .hero h1{color:#E9DADA;font-size:clamp(42px,7vh,90px);text-shadow:0 0 18px rgba(179,0,27,.8)}
+:root[data-theme=g-horreur] .hero h1::after{width:100%;height:3px;background:linear-gradient(90deg,#B3001B,transparent)}
+:root[data-theme=g-horreur] .hero::before{content:"";position:absolute;top:0;left:12%;width:60%;height:28px;z-index:0;opacity:.85;
+  background:radial-gradient(circle at 10% 0,#7A0011 0 10px,transparent 11px),radial-gradient(circle at 30% 0,#7A0011 0 6px,transparent 7px),radial-gradient(circle at 55% 0,#7A0011 0 14px,transparent 15px),radial-gradient(circle at 80% 0,#7A0011 0 8px,transparent 9px)}
+:root[data-theme=g-horreur] .fol .num,:root[data-theme=g-horreur] .clock .t{color:#E9DADA}
+:root[data-theme=g-horreur] .kpi:first-child .v{color:#B3001B}
+:root[data-theme=g-horreur] .weather .ico{filter:grayscale(1) brightness(.7)}
+
+/* --- Manga --- */
+:root[data-theme=g-manga]{--bg:#FFFFFF;--paper:#FFFFFF;--soft:#F2F2F2;--text:#0A0A0A;--muted:#555;--bd:#0A0A0A;--accent:#E60012;--accent2:#0A0A0A;--up:#0A0A0A;--ink:#0A0A0A;--fd:"Bungee",Impact,sans-serif;--r:0px;
+  --line:3px solid #0A0A0A;--shadow:none}
+:root[data-theme=g-manga] .bg .dots{display:block;background-image:radial-gradient(#0A0A0A 1.1px,transparent 1.4px);background-size:9px 9px;opacity:.16}
+:root[data-theme=g-manga] .card{border:3px solid #0A0A0A!important;transform:rotate(var(--tilt,0deg))}
+:root[data-theme=g-manga] .wrap>.card:nth-child(odd),:root[data-theme=g-manga] .followers>.card:nth-child(even){--tilt:-.4deg}
+:root[data-theme=g-manga] .hero{background:repeating-conic-gradient(from 0deg at 85% 50%,#fff 0 4deg,#0A0A0A 4deg 6deg)!important}
+:root[data-theme=g-manga] .hero h1{display:inline-block;background:#fff;padding:4px 14px;border:3px solid #0A0A0A;color:#0A0A0A;font-size:clamp(32px,5.4vh,64px);transform:rotate(-2deg);box-shadow:6px 6px 0 #E60012}
+:root[data-theme=g-manga] .hero h1::after{display:none}
+:root[data-theme=g-manga] .hero .sub{background:#fff;border:2px solid #0A0A0A;padding:8px 12px;border-radius:18px;display:inline-block}
+:root[data-theme=g-manga] .fol .num,:root[data-theme=g-manga] .kpi .v{font-size:clamp(30px,4.6vh,52px)}
+:root[data-theme=g-manga] .clock{background:#0A0A0A!important;color:#fff!important}:root[data-theme=g-manga] .clock .t{color:#fff}
+:root[data-theme=g-manga] .weather .ico{filter:grayscale(1) contrast(1.4)}
+:root[data-theme=g-manga] .click:hover{transform:rotate(0) scale(1.02);box-shadow:6px 6px 0 #E60012}
+
+/* --- Steampunk --- */
+:root[data-theme=g-steam]{--bg:#1E1610;--paper:#2C2118;--soft:#3A2B1E;--text:#F1DFC0;--muted:#B0916A;--bd:#8A5A2B;--accent:#D49A3A;--accent2:#B5653A;--up:#D49A3A;--ink:#F1DFC0;--fd:"Rye",Georgia,serif;--r:10px;
+  --shadow:inset 0 0 0 2px #1E1610,inset 0 0 0 4px #A8743A,0 14px 30px -14px rgba(0,0,0,.9)}
+:root[data-theme=g-steam] body{background:radial-gradient(ellipse at 50% 0,#3A2B1E,#1E1610 70%)}
+:root[data-theme=g-steam] .bg .dots{display:block;opacity:.12;background-image:repeating-conic-gradient(#D49A3A 0 10deg,transparent 10deg 30deg);background-size:140px 140px;-webkit-mask:radial-gradient(circle,#000 0 44%,transparent 46%) 0 0/140px 140px;mask:radial-gradient(circle,#000 0 44%,transparent 46%) 0 0/140px 140px;animation:gear 30s linear infinite}
+@keyframes gear{to{background-position:140px 0}}
+:root[data-theme=g-steam] .card{background:linear-gradient(160deg,#33261B,#241A12)!important}
+:root[data-theme=g-steam] .disp{font-weight:400}
+:root[data-theme=g-steam] .hero h1{color:#D49A3A;text-shadow:0 2px 0 #000;font-size:clamp(38px,6.2vh,80px)}
+:root[data-theme=g-steam] .hero h1::after{background:linear-gradient(90deg,#D49A3A,#8A5A2B);height:3px;width:140px}
+:root[data-theme=g-steam] .sun{display:block;width:clamp(220px,36vh,360px);height:clamp(220px,36vh,360px);right:-4%;bottom:-30%;border:6px solid #A8743A;animation:spin 40s linear infinite;
+  background:repeating-conic-gradient(#A8743A 0 12deg,transparent 12deg 30deg);-webkit-mask:radial-gradient(circle,transparent 0 22%,#000 23%);mask:radial-gradient(circle,transparent 0 22%,#000 23%)}
+:root[data-theme=g-steam] .clock .t,:root[data-theme=g-steam] .fol .num{color:#D49A3A}
+:root[data-theme=g-steam] .app .logo{background:#A8743A!important;color:#1E1610!important;border-color:#D49A3A!important}
+
+/* --- Vaporwave --- */
+:root[data-theme=g-vapor]{--bg:#FFD6F0;--paper:rgba(255,255,255,.62);--soft:rgba(255,255,255,.5);--text:#3A1C5C;--muted:#8A5FB0;--bd:rgba(255,255,255,.9);--accent:#FF4FD8;--accent2:#22D3EE;--up:#0EA5A4;--ink:#3A1C5C;
+  --fd:"Monoton",cursive;--fb:"Space Mono",monospace;--r:0px;--blobs:block;--g1:#FF9BE8;--g2:#B39DFF;--g3:#7FE7FF;--g4:#FFC4F2;--g5:#9DF7E5;--g6:#C9B6FF}
+:root[data-theme=g-vapor] body{background:linear-gradient(180deg,#FFD6F0 0%,#C9B6FF 55%,#7FE7FF 100%)}
+:root[data-theme=g-vapor] .bg .l1 svg{filter:blur(50px)}
+:root[data-theme=g-vapor] .bg .grid{display:block;inset:auto -30% -20% -30%;height:55%;background-image:linear-gradient(rgba(255,79,216,.7) 2px,transparent 2px),linear-gradient(90deg,rgba(255,79,216,.7) 2px,transparent 2px);background-size:80px 60px;transform:perspective(500px) rotateX(62deg);transform-origin:bottom;animation:gridrun 4s linear infinite}
+:root[data-theme=g-vapor] .card{backdrop-filter:blur(14px);box-shadow:8px 8px 0 rgba(58,28,92,.18)}
+:root[data-theme=g-vapor] .disp{font-weight:400;letter-spacing:.02em}
+:root[data-theme=g-vapor] .hero h1{color:#fff;text-shadow:3px 3px 0 #FF4FD8,6px 6px 0 #22D3EE;font-size:clamp(34px,5.6vh,66px)}
+:root[data-theme=g-vapor] .hero h1::after{display:none}
+:root[data-theme=g-vapor] .fol .num,:root[data-theme=g-vapor] .kpi .v,:root[data-theme=g-vapor] .clock .t,:root[data-theme=g-vapor] .weather .temp{font-family:"VT323",monospace;font-weight:400;font-size:clamp(46px,7.2vh,86px);color:#3A1C5C}
+:root[data-theme=g-vapor] .today h2,:root[data-theme=g-vapor] .pro h2,:root[data-theme=g-vapor] .vy h2{font-size:clamp(18px,2.4vh,24px)}
+:root[data-theme=g-vapor] .app .logo{font-family:"Monoton";font-weight:400;font-size:18px}
+
+/* --- Post-apo --- */
+:root[data-theme=g-apo]{--bg:#2B2620;--paper:#3A332A;--soft:#463D32;--text:#E7DCC8;--muted:#A89880;--bd:#5C4F3F;--accent:#F2B705;--accent2:#C1440E;--up:#9BC53D;--ink:#E7DCC8;--fd:"Bebas Neue",Impact,sans-serif;--r:2px}
+:root[data-theme=g-apo] body{background:radial-gradient(ellipse at 50% 20%,#5C4A32 0%,#2B2620 70%)}
+:root[data-theme=g-apo] .bg .dots{display:block;opacity:.5;background-image:radial-gradient(rgba(231,220,200,.08) 1px,transparent 1.5px),radial-gradient(rgba(0,0,0,.25) 1px,transparent 1.5px);background-size:6px 6px,11px 11px}
+:root[data-theme=g-apo] .card{background:linear-gradient(170deg,#40382E,#332C24)!important}
+:root[data-theme=g-apo] .card::after{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:repeating-linear-gradient(-45deg,#F2B705 0 10px,#1A1712 10px 20px);opacity:.9}
+:root[data-theme=g-apo] .disp{font-weight:400;letter-spacing:.04em}
+:root[data-theme=g-apo] .hero h1{font-size:clamp(52px,9vh,112px);color:#F2B705;text-shadow:3px 3px 0 #1A1712}
+:root[data-theme=g-apo] .hero h1::after{background:#C1440E}
+:root[data-theme=g-apo] .fol .num,:root[data-theme=g-apo] .kpi .v,:root[data-theme=g-apo] .clock .t,:root[data-theme=g-apo] .weather .temp{font-size:clamp(48px,7.6vh,92px)}
+:root[data-theme=g-apo] .clock .t{color:#9BC53D}
+:root[data-theme=g-apo] .app .logo{background:#F2B705!important;color:#1A1712!important;border:0!important}
+
+/* --- Abysses (fond marin) --- */
+:root[data-theme=g-ocean]{--bg:#021526;--paper:rgba(4,34,58,.72);--soft:rgba(80,200,255,.06);--text:#D6F3FF;--muted:#6FA6C2;--bd:rgba(80,200,255,.22);--accent:#3BE8D0;--accent2:#7B8CFF;--up:#3BE8D0;--ink:#D6F3FF;
+  --fd:"Fraunces",Georgia,serif;--r:24px;--blobs:block;--g1:#073B5C;--g2:#0A4F7A;--g3:#064E5A;--g4:#0B6E7A;--g5:#1B2A6B;--g6:#0E3A6B}
+:root[data-theme=g-ocean] body{background:linear-gradient(180deg,#0A3A5C 0%,#021526 60%,#010A14 100%)}
+:root[data-theme=g-ocean] .bg .l1 svg{filter:blur(60px)}
+:root[data-theme=g-ocean] .bg .dots{display:block;opacity:.6;background-image:radial-gradient(circle at 50% 50%,rgba(214,243,255,.5) 0 2px,transparent 3px),radial-gradient(circle at 50% 50%,rgba(214,243,255,.35) 0 4px,transparent 5px);
+  background-size:160px 220px,260px 340px;background-position:20px 0,120px 60px;animation:bubbles 14s linear infinite}
+@keyframes bubbles{to{background-position:20px -220px,120px -280px}}
+:root[data-theme=g-ocean] .bg .vignette{display:block;background:linear-gradient(180deg,rgba(120,220,255,.12),transparent 35%)}
+:root[data-theme=g-ocean] .card{backdrop-filter:blur(10px)}
+:root[data-theme=g-ocean] .disp{font-style:italic;font-weight:900}
+:root[data-theme=g-ocean] .hero h1{color:#fff;text-shadow:0 0 24px rgba(59,232,208,.55)}
+:root[data-theme=g-ocean] .hero h1::after{background:#3BE8D0;box-shadow:0 0 12px #3BE8D0}
+:root[data-theme=g-ocean] .fol .num,:root[data-theme=g-ocean] .clock .t{color:#3BE8D0;text-shadow:0 0 16px rgba(59,232,208,.5)}
+:root[data-theme=g-ocean] .weather .ico path{fill:#0A3A5C}
 </style>
 </head>
 <body>
@@ -780,7 +868,7 @@ dialog .acts{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
   <label for="cEpK">Espace Pro : clé secrète</label><input id="cEpK" type="password" autocomplete="off"><div class="help">Remplie toute seule si tu colles le lien d'installation.</div>
   <label for="cIgId">Instagram @alexandrepey_photographe : identifiant du compte (si Meta l'affiche)</label><input id="cIgId" inputmode="numeric" placeholder="ex. 17841400000000000">
   <label for="cIgTok">Instagram @alexandrepey_photographe : jeton d'accès</label><input id="cIgTok" type="password" autocomplete="off"><div class="help">Généré dans l'appli développeur Meta. Il se prolonge tout seul tant que tu ouvres le tableau de bord au moins une fois par mois.</div>
-  <label for="cTheme">Thème</label><select id="cTheme"><optgroup label="Rétro"><option value="pop">70s Pop (jour)</option><option value="nuit">70s Nuit</option><option value="synth">Synthwave 84</option><option value="bureau">Bureau 98</option><option value="film">Pellicule</option><option value="lavande">Lavande</option><option value="memphis">Memphis 80s</option><option value="riviera">Riviera 60s</option></optgroup><optgroup label="Corporate"><option value="c-mono">Monochrome</option><option value="c-bleu">Bleu corporate</option><option value="c-verre">Verre bordeaux</option><option value="c-ardoise">Ardoise (sombre)</option><option value="c-suisse">Éditorial suisse</option><option value="c-aurora">Aurora</option><option value="c-widgets">Widgets</option><option value="c-luxe">Noir &amp; Or</option><option value="c-term">Terminal</option><option value="c-foret">Forêt</option></optgroup><optgroup label="Écran (films, séries, jeux)"><option value="g-cyber">Cyber Néon</option><option value="g-western">Far West</option><option value="g-space">Space Opera</option><option value="g-pixel">Pixel 8-bit</option><option value="g-noir">Film noir</option><option value="g-grimoire">Grimoire</option></optgroup></select><label for="cLayout">Disposition</label><select id="cLayout"><option value="classique">Classique</option><option value="colonne">Colonne d'accueil à gauche</option><option value="mosaique">Mosaïque</option><option value="bandeau">Bandeau en haut, chiffres en grand</option></select>
+  <label for="cTheme">Thème</label><select id="cTheme"><optgroup label="Rétro"><option value="pop">70s Pop (jour)</option><option value="nuit">70s Nuit</option><option value="synth">Synthwave 84</option><option value="bureau">Bureau 98</option><option value="film">Pellicule</option><option value="lavande">Lavande</option><option value="memphis">Memphis 80s</option><option value="riviera">Riviera 60s</option></optgroup><optgroup label="Corporate"><option value="c-mono">Monochrome</option><option value="c-bleu">Bleu corporate</option><option value="c-verre">Verre bordeaux</option><option value="c-ardoise">Ardoise (sombre)</option><option value="c-suisse">Éditorial suisse</option><option value="c-aurora">Aurora</option><option value="c-widgets">Widgets</option><option value="c-luxe">Noir &amp; Or</option><option value="c-term">Terminal</option><option value="c-foret">Forêt</option></optgroup><optgroup label="Écran (films, séries, jeux)"><option value="g-cyber">Cyber Néon</option><option value="g-western">Far West</option><option value="g-space">Space Opera</option><option value="g-pixel">Pixel 8-bit</option><option value="g-noir">Film noir</option><option value="g-grimoire">Grimoire</option><option value="g-horreur">Horreur</option><option value="g-manga">Manga</option><option value="g-steam">Steampunk</option><option value="g-vapor">Vaporwave</option><option value="g-apo">Post-apo</option><option value="g-ocean">Abysses</option></optgroup></select><label for="cLayout">Disposition</label><select id="cLayout"><option value="classique">Classique</option><option value="colonne">Colonne d'accueil à gauche</option><option value="mosaique">Mosaïque</option><option value="bandeau">Bandeau en haut, chiffres en grand</option></select>
   <div class="help">Aperçu immédiat. « Annuler » revient au réglage précédent.</div>
   <div class="row"><div><label for="cOk">Drone OK jusqu'à (rafales km/h)</label><input id="cOk" type="number" min="5"></div><div><label for="cLim">Limite jusqu'à</label><input id="cLim" type="number" min="5"></div></div>
   <label for="cPlaf">Plafond annuel micro-entreprise (€)</label><input id="cPlaf" type="number" min="1000"><div class="help">Vérifie le montant de l'année sur urssaf.fr.</div>
@@ -794,7 +882,7 @@ const LS = { get(k, d) { try { const v = localStorage.getItem('hs.' + k); return
 const EP_URL = 'https://script.google.com/macros/s/AKfycbyP8bYGyb6Idgt8nsQafi8XWnBNUaGNDmbtOG_ToAn4Zgc7yuu8T3nffC3RxOuMhg7wOg/exec'; // URL publique du serveur Espace Pro (déjà dans son dépôt)
 const DEF = { theme: 'pop', layout: 'classique', epUrl: EP_URL, epKey: '', igId: '', igTok: '', ok: 20, lim: 30, plafond: 77700 };
 let cfg = Object.assign({}, DEF, LS.get('cfg', {}));
-const THEME_COLOR = { pop: '#FF6A2B', nuit: '#1C120E', synth: '#12062A', bureau: '#6FA8A0', film: '#121110', lavande: '#9C7BC9', memphis: '#FFFFFF', riviera: '#1D6FA5', 'c-mono': '#F5F5F4', 'c-bleu': '#1F5EFF', 'c-verre': '#8E1B3A', 'c-ardoise': '#0B0D12', 'c-suisse': '#E10600', 'c-aurora': '#7C3AED', 'c-widgets': '#E9E9EE', 'c-luxe': '#0C0B09', 'c-term': '#050805', 'c-foret': '#1F3A2E', 'g-cyber': '#07070F', 'g-western': '#E9782E', 'g-space': '#03050F', 'g-pixel': '#1A1C2C', 'g-noir': '#0B0B0B', 'g-grimoire': '#1B140D' };
+const THEME_COLOR = { pop: '#FF6A2B', nuit: '#1C120E', synth: '#12062A', bureau: '#6FA8A0', film: '#121110', lavande: '#9C7BC9', memphis: '#FFFFFF', riviera: '#1D6FA5', 'c-mono': '#F5F5F4', 'c-bleu': '#1F5EFF', 'c-verre': '#8E1B3A', 'c-ardoise': '#0B0D12', 'c-suisse': '#E10600', 'c-aurora': '#7C3AED', 'c-widgets': '#E9E9EE', 'c-luxe': '#0C0B09', 'c-term': '#050805', 'c-foret': '#1F3A2E', 'g-cyber': '#07070F', 'g-western': '#E9782E', 'g-space': '#03050F', 'g-pixel': '#1A1C2C', 'g-noir': '#0B0B0B', 'g-grimoire': '#1B140D', 'g-horreur': '#070405', 'g-manga': '#FFFFFF', 'g-steam': '#1E1610', 'g-vapor': '#FFD6F0', 'g-apo': '#2B2620', 'g-ocean': '#021526' };
 function applyLayout(l) { if (!l || l === 'classique') delete document.documentElement.dataset.layout; else document.documentElement.dataset.layout = l; }
 applyLayout(cfg.layout);
 function applyTheme(t) { t = THEME_COLOR[t] ? t : 'pop'; if (t === 'pop') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = t;
