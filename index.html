@@ -251,7 +251,8 @@ dialog .acts{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
 const $ = id => document.getElementById(id);
 const LS = { get(k, d) { try { const v = localStorage.getItem('hs.' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
              set(k, v) { try { localStorage.setItem('hs.' + k, JSON.stringify(v)); } catch (e) {} } };
-const DEF = { epUrl: '', epKey: '', igId: '', igTok: '', ok: 20, lim: 30, plafond: 77700 };
+const EP_URL = 'https://script.google.com/macros/s/AKfycbyP8bYGyb6Idgt8nsQafi8XWnBNUaGNDmbtOG_ToAn4Zgc7yuu8T3nffC3RxOuMhg7wOg/exec'; // URL publique du serveur Espace Pro (déjà dans son dépôt)
+const DEF = { epUrl: EP_URL, epKey: '', igId: '', igTok: '', ok: 20, lim: 30, plafond: 77700 };
 let cfg = Object.assign({}, DEF, LS.get('cfg', {}));
 const DAYS = ['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
 const MONTHS = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
@@ -456,12 +457,12 @@ $('openCfg').addEventListener('click', () => {
 });
 $('cEp').addEventListener('input', () => {
   const v = $('cEp').value.trim(), m = v.match(/#(.*)$/); if (!m) return;
-  const q = new URLSearchParams(m[1]); if (q.get('k')) $('cEpK').value = q.get('k'); if (q.get('u')) $('cEp').value = q.get('u');
+  const q = new URLSearchParams(m[1]); if (q.get('k')) $('cEpK').value = q.get('k'); $('cEp').value = q.get('u') || EP_URL;
 });
 $('saveCfg').addEventListener('click', () => {
   const url = $('cEp').value.trim();
   if (url && !/^https:\/\/script\.google(usercontent)?\.com\//.test(url)) { toast('L\'URL du serveur doit commencer par https://script.google.com/'); return; }
-  cfg = Object.assign(cfg, { epUrl: url, epKey: $('cEpK').value.trim(), igId: $('cIgId').value.trim(), igTok: $('cIgTok').value.trim(),
+  cfg = Object.assign(cfg, { epUrl: url || EP_URL, epKey: $('cEpK').value.trim(), igId: $('cIgId').value.trim(), igTok: $('cIgTok').value.trim(),
     ok: +$('cOk').value || DEF.ok, lim: Math.max(+$('cLim').value || DEF.lim, +$('cOk').value || DEF.ok), plafond: +$('cPlaf').value || DEF.plafond });
   LS.set('cfg', cfg); $('dlgCfg').close(); toast('Réglages enregistrés'); loadAll();
 });
