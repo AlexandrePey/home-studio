@@ -256,8 +256,7 @@ dialog .acts{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
   <p class="help">Tout reste dans le navigateur de ce PC. Rien n'est envoyé sur GitHub.</p>
   <label for="cEp">Espace Pro : lien d'installation ou URL du serveur (/exec)</label><input id="cEp" placeholder="https://alexandrepey.github.io/seqnce-espacepro/app/#u=…&k=…">
   <label for="cEpK">Espace Pro : clé secrète</label><input id="cEpK" type="password" autocomplete="off"><div class="help">Remplie toute seule si tu colles le lien d'installation.</div>
-  <label for="cIgId">Instagram @alexandrepey_photographe : identifiant du compte</label><input id="cIgId" inputmode="numeric">
-  <label for="cIgTok">Instagram : jeton d'accès</label><input id="cIgTok" type="password" autocomplete="off"><div class="help">On les crée ensemble via l'appli développeur Meta.</div>
+  <label for="cIgTok">Instagram @alexandrepey_photographe : jeton d'accès</label><input id="cIgTok" type="password" autocomplete="off"><div class="help">Généré dans l'appli développeur Meta. Il se prolonge tout seul tant que tu ouvres le tableau de bord au moins une fois par mois.</div>
   <div class="row"><div><label for="cOk">Drone OK jusqu'à (rafales km/h)</label><input id="cOk" type="number" min="5"></div><div><label for="cLim">Limite jusqu'à</label><input id="cLim" type="number" min="5"></div></div>
   <label for="cPlaf">Plafond annuel micro-entreprise (€)</label><input id="cPlaf" type="number" min="1000"><div class="help">Vérifie le montant de l'année sur urssaf.fr.</div>
   <div class="acts"><button class="btn big" data-close>Annuler</button><button class="btn big" id="saveCfg" style="background:var(--orange)">Enregistrer</button></div></dialog>
@@ -401,14 +400,26 @@ function hist(key, value) {
   const old = Object.keys(h).sort().filter(k => k <= iso(wk)).pop();
   return old ? value - h[old] : null;
 }
-async function loadIgPerso() {
-  if (!cfg.igId || !cfg.igTok) { $('nIgP').textContent = '—'; $('dIgP').textContent = 'à connecter (Réglages)'; return; }
+async function refreshIgToken() {
+  // Un jeton longue durée vaut 60 jours ; on le prolonge tous les 7 jours (Meta exige qu'il ait plus de 24 h).
+  if (cfg.igTokAt && Date.now() - cfg.igTokAt < 7 * 864e5) return;
   try {
-    const r = await fetch(`https://graph.facebook.com/v21.0/${encodeURIComponent(cfg.igId)}?fields=followers_count&access_token=${encodeURIComponent(cfg.igTok)}`);
+    const r = await fetch('https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=' + encodeURIComponent(cfg.igTok));
+    const j = await r.json();
+    if (j.access_token) { cfg.igTok = j.access_token; cfg.igTokAt = Date.now(); LS.set('cfg', cfg); }
+  } catch (e) {}
+}
+async function loadIgPerso() {
+  const el = $('dIgP'); el.classList.remove('err');
+  if (!cfg.igTok) { $('nIgP').textContent = '—'; el.textContent = 'à connecter (Réglages)'; return; }
+  try {
+    await refreshIgToken();
+    const r = await fetch('https://graph.instagram.com/v26.0/me?fields=username,followers_count&access_token=' + encodeURIComponent(cfg.igTok));
     const j = await r.json(); if (j.error) throw new Error(j.error.message);
     countTo($('nIgP'), j.followers_count);
-    const d = hist('igp', j.followers_count); $('dIgP').textContent = d == null ? 'suivi démarré' : deltaTxt(d);
-  } catch (e) { $('dIgP').textContent = 'jeton à renouveler'; $('dIgP').classList.add('err'); }
+    const d = hist('igp', j.followers_count);
+    el.textContent = j.username && j.username !== 'alexandrepey_photographe' ? 'compte connecté : @' + j.username : (d == null ? 'suivi démarré' : deltaTxt(d));
+  } catch (e) { $('nIgP').textContent = '—'; el.textContent = 'jeton à renouveler (Réglages)'; el.classList.add('err'); }
 }
 
 /* ---------- LinkedIn (manual) ---------- */
@@ -469,7 +480,7 @@ $('rels').addEventListener('click', async e => {
 
 /* ---------- settings ---------- */
 $('openCfg').addEventListener('click', () => {
-  $('cEp').value = cfg.epUrl; $('cEpK').value = cfg.epKey; $('cIgId').value = cfg.igId; $('cIgTok').value = cfg.igTok;
+  $('cEp').value = cfg.epUrl; $('cEpK').value = cfg.epKey; $('cIgTok').value = cfg.igTok;
   $('cOk').value = cfg.ok; $('cLim').value = cfg.lim; $('cPlaf').value = cfg.plafond; $('dlgCfg').showModal();
 });
 $('cEp').addEventListener('input', () => {
@@ -480,7 +491,7 @@ $('saveCfg').addEventListener('click', () => {
   let url = $('cEp').value.trim();
   const m = url.match(/#(.*)$/); if (m) { const q = new URLSearchParams(m[1]); if (q.get('k')) $('cEpK').value = q.get('k'); url = q.get('u') || ''; }
   if (!/^https:\/\/script\.google(usercontent)?\.com\//.test(url)) url = EP_URL;
-  cfg = Object.assign(cfg, { epUrl: url || EP_URL, epKey: $('cEpK').value.trim(), igId: $('cIgId').value.trim(), igTok: $('cIgTok').value.trim(),
+  cfg = Object.assign(cfg, { epUrl: url || EP_URL, epKey: $('cEpK').value.trim(), igTokAt: $('cIgTok').value.trim() !== cfg.igTok ? Date.now() : cfg.igTokAt, igTok: $('cIgTok').value.trim(),
     ok: +$('cOk').value || DEF.ok, lim: Math.max(+$('cLim').value || DEF.lim, +$('cOk').value || DEF.ok), plafond: +$('cPlaf').value || DEF.plafond });
   LS.set('cfg', cfg); $('dlgCfg').close(); toast('Réglages enregistrés'); loadAll();
 });
