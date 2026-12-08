@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home Studio</title>
+<meta name="theme-color" content="#FF6A2B">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<style>
+@font-face{font-family:"Shrikhand";src:url("fonts/shrikhand-latin-400-normal.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"DM Sans";src:url("fonts/dm-sans-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"DM Sans";src:url("fonts/dm-sans-latin-500-normal.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"DM Sans";src:url("fonts/dm-sans-latin-700-normal.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"DM Mono";src:url("fonts/dm-mono-latin-500-normal.woff2") format("woff2");font-weight:500;font-display:swap}
+:root{--cream:#FFF1DC;--paper:#FFF8EC;--ink:#2A1A14;--orange:#FF6A2B;--mustard:#FFB71B;--teal:#17998A;--pink:#FF5C8D;--sky:#7FC8E8;
+  --green:#B8F2A0;--red:#FF8A80;--line:2.5px solid var(--ink);--shadow:5px 5px 0 var(--ink);--r:20px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{background:var(--cream);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;min-height:100vh;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+.disp{font-family:"Shrikhand",Georgia,serif;font-weight:400;line-height:1}
+.label{font-family:"DM Mono",monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:500}
+.pill{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--ink);border-radius:99px;padding:4px 12px;font-size:13px;font-weight:700;background:var(--paper)}
+.muted{opacity:.7}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* background depth */
+.bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.bg .layer{position:absolute;inset:-60px;transition:transform .25s ease-out}
+.bg svg{width:100%;height:100%;display:block}
+.bg .layer svg{animation:drift var(--dur,14s) ease-in-out infinite alternate}
+.bg .l1 svg{--dur:18s;--dx:-60px;--dy:30px}.bg .l2 svg{--dur:11s;--dx:80px;--dy:-24px}.bg .l3 svg{--dur:8s;--dx:-90px;--dy:18px}
+@keyframes drift{to{transform:translate(var(--dx),var(--dy))}}
+.bg .dots{background-image:radial-gradient(rgba(42,26,20,.10) 1.3px,transparent 1.3px);background-size:18px 18px}
+.bg .vignette{inset:0;background:radial-gradient(ellipse at 50% 40%,transparent 45%,rgba(42,26,20,.28) 100%)}
+
+/* layout */
+.wrap{position:relative;z-index:1;max-width:1760px;margin:0 auto;padding:28px 36px 90px;display:grid;gap:22px;grid-template-columns:repeat(12,minmax(0,1fr))}
+.card{background:var(--paper);border:var(--line);border-radius:var(--r);box-shadow:var(--shadow),0 22px 40px -12px rgba(42,26,20,.35);padding:22px;position:relative;overflow:hidden;
+  animation:pop .7s cubic-bezier(.2,1.4,.4,1) both;animation-delay:calc(var(--i,0)*70ms)}
+@keyframes pop{from{opacity:0;transform:translateY(28px) scale(.97)}to{opacity:1;transform:none}}
+.click{transition:transform .15s,box-shadow .15s;cursor:pointer}
+.click:hover,.click:focus-visible{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--ink),0 26px 44px -12px rgba(42,26,20,.4);outline:none}
+.state{font-size:14px;margin-top:8px}
+.err{color:#B3261E;font-weight:700}
+
+/* hero */
+.hero{grid-column:span 8;background:var(--orange);padding:30px 34px;min-height:250px;display:flex;flex-direction:column;justify-content:space-between}
+.sun{position:absolute;right:-90px;bottom:-190px;width:520px;height:520px;border-radius:50%;border:var(--line);
+  background:repeating-radial-gradient(circle at center,var(--mustard) 0 34px,var(--pink) 34px 68px,var(--teal) 68px 102px,var(--cream) 102px 136px);animation:breathe 6s ease-in-out infinite alternate}
+@keyframes breathe{to{transform:scale(1.06) rotate(8deg)}}
+.hero>*:not(.sun){position:relative;z-index:1}
+.hero .top{display:flex;gap:10px;flex-wrap:wrap}
+.hero h1{font-size:clamp(48px,5vw,76px);color:var(--cream);text-shadow:4px 4px 0 var(--ink);-webkit-text-stroke:2px var(--ink)}
+.hero .sub{font-size:19px;font-weight:500;max-width:600px;margin-top:14px}
+.hero .sub b{font-weight:700}
+.side{grid-column:span 4;display:grid;gap:22px;grid-template-rows:1fr 1fr}
+.clock{background:var(--ink);color:var(--cream);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.clock .t{font-family:"DM Mono",monospace;font-size:clamp(44px,4vw,64px);font-weight:500;color:var(--mustard)}
+.clock .d{text-align:right;font-size:17px;line-height:1.35}
+.clock .d b{display:block;font-family:"Shrikhand";font-weight:400;font-size:26px;color:var(--pink)}
+.weather{background:var(--sky);display:flex;align-items:center;gap:18px}
+.weather .ico{width:78px;height:78px;flex:none}
+.weather .ico .sunc{transform-origin:34px 34px;animation:spin 20s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.weather .temp{font-size:54px}
+.weather .meta{font-size:15px;line-height:1.5}
+.weather .drone{margin-left:auto;text-align:right}
+.ok{background:var(--green)!important}.mid{background:var(--mustard)!important}.no{background:var(--red)!important}
+
+/* apps */
+.apps{grid-column:span 12;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.app{display:flex;align-items:center;gap:18px;padding:18px 20px}
+.app .logo{width:62px;height:62px;border-radius:16px;border:var(--line);display:grid;place-items:center;flex:none;font-family:"Shrikhand";font-size:26px}
+.app h3{font-size:21px;font-weight:700}
+.app p{font-size:14px;opacity:.75;margin-top:2px}
+.go{margin-left:auto;width:38px;height:38px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font-weight:700;background:var(--paper);color:var(--ink);flex:none}
+
+/* followers */
+.followers{grid-column:span 8;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.fol{padding:20px;display:flex;flex-direction:column;gap:8px;min-height:210px}
+.fol .net{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px}
+.fol .net i{width:26px;height:26px;border-radius:8px;border:2px solid var(--ink)}
+.fol .handle{font-family:"DM Mono",monospace;font-size:12.5px;opacity:.7;overflow-wrap:anywhere}
+.fol .num{font-size:clamp(38px,3.2vw,52px);margin-top:auto}
+.fol .delta{font-size:14px;font-weight:700;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.fol .src{font-family:"DM Mono",monospace;font-size:11px;opacity:.65}
+.ig1{background:var(--pink)}.ig2{background:var(--mustard)}.yt{background:var(--paper)}.li{background:var(--teal);color:var(--cream)}
+.btn{border:2px solid var(--ink);background:var(--paper);color:var(--ink);border-radius:10px;padding:4px 10px;font-weight:700;font-size:13px}
+.btn.big{padding:10px 16px;font-size:15px;border-radius:12px;box-shadow:3px 3px 0 var(--ink)}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+
+/* today */
+.today{grid-column:span 4}
+.today h2,.pro h2,.vy h2{font-size:30px;margin:6px 0 14px}
+.post{display:flex;gap:14px;align-items:center;border:2px solid var(--ink);border-radius:14px;padding:12px 14px;margin-top:10px;background:var(--cream);animation:glow 2.4s ease-in-out infinite alternate}
+@keyframes glow{to{box-shadow:0 0 0 4px var(--mustard)}}
+.post .h{font-family:"DM Mono",monospace;font-weight:500;font-size:18px;background:var(--ink);color:var(--mustard);border-radius:8px;padding:6px 8px;flex:none}
+.post b{display:block;font-size:15px}.post span{font-size:13px;opacity:.7}
+.empty{border:2px dashed var(--ink);border-radius:14px;padding:16px;font-size:15px;text-align:center;margin-top:10px}
+
+/* pro */
+.pro{grid-column:span 7}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.kpi{border:2px solid var(--ink);border-radius:16px;padding:16px;display:block}
+.kpi .v{font-size:clamp(30px,2.6vw,40px);margin-top:8px;white-space:nowrap}
+.kpi small{display:block;font-size:13px;opacity:.75;margin-top:6px}
+.bar{height:14px;border:2px solid var(--ink);border-radius:99px;margin-top:10px;overflow:hidden;background:var(--cream)}
+.bar span{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--orange) 0 14px,var(--mustard) 14px 28px);width:0;transition:width 1.2s}
+.rels{margin-top:14px}
+.rel{display:flex;align-items:center;gap:12px;font-size:15px;border-bottom:2px dotted rgba(42,26,20,.35);padding:8px 2px}
+.rel .dot{width:12px;height:12px;border-radius:50%;border:2px solid var(--ink);flex:none}
+.rel a{flex:1;font-weight:500}.rel a:hover{text-decoration:underline}
+.rel em{font-style:normal;font-family:"DM Mono",monospace;font-size:13px;white-space:nowrap}
+
+/* vyreko */
+.vy{grid-column:span 5;background:#1d1d1f;color:#fff;display:flex;flex-direction:column}
+.vy .label{color:#FF7900}.vy h2{color:#fff}
+.vy .box{border:2px solid #FF7900;border-radius:16px;padding:18px;margin-top:auto}
+.vy .btn{background:#FF7900;color:#1d1d1f;border-color:#fff;box-shadow:3px 3px 0 #fff}
+
+/* footer + dialogs */
+.foot{position:fixed;left:18px;bottom:16px;z-index:5;display:flex;gap:10px}
+.foot .btn{box-shadow:3px 3px 0 var(--ink)}
+dialog{margin:auto;border:var(--line);border-radius:var(--r);box-shadow:var(--shadow);background:var(--paper);color:var(--ink);padding:26px;width:min(620px,92vw);max-height:88vh}
+dialog::backdrop{background:rgba(42,26,20,.45)}
+dialog h2{font-size:30px;margin-bottom:14px}
+dialog label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
+dialog input{width:100%;font:16px "DM Sans";border:2px solid var(--ink);border-radius:10px;padding:10px 12px;background:#fff}
+dialog .help{font-size:13px;opacity:.75;margin-top:4px}
+dialog .row{display:flex;gap:12px}dialog .row>*{flex:1}
+dialog .acts{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
+.hours{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;align-items:end;height:180px;margin-top:10px}
+.hours div{display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end;font-size:11px;font-family:"DM Mono",monospace}
+.hours i{display:block;width:100%;border:2px solid var(--ink);border-radius:6px 6px 2px 2px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--cream);padding:10px 18px;border-radius:99px;font-weight:700;z-index:20;display:none}
+
+@media (max-width:1200px){.hero,.side,.followers,.today,.pro,.vy{grid-column:span 12}.side{grid-template-rows:auto}.apps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.wrap{padding:16px 14px 90px;gap:16px}.followers,.apps,.kpis{grid-template-columns:minmax(0,1fr)}.sun{display:none}}
+</style>
+</head>
+<body>
+
+<div class="bg" aria-hidden="true">
+  <div class="layer l1" data-depth="8"><svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+    <defs><filter id="soft"><feGaussianBlur stdDeviation="2"/></filter></defs>
+    <g opacity=".55" filter="url(#soft)"><animateTransform attributeName="transform" type="translate" values="0 0;-60 40;0 0" dur="16s" repeatCount="indefinite"/>
+      <circle cx="1620" cy="170" r="430" fill="#FFD9A8"/><circle cx="1620" cy="170" r="340" fill="#FFC27A"/><circle cx="1620" cy="170" r="250" fill="#FFA95E"/><circle cx="1620" cy="170" r="160" fill="#FF8A45"/></g>
+    <g opacity=".45" filter="url(#soft)"><animateTransform attributeName="transform" type="translate" values="0 0;70 -30;0 0" dur="13s" repeatCount="indefinite"/>
+      <circle cx="150" cy="980" r="300" fill="#FFC9D8"/><circle cx="150" cy="980" r="210" fill="#FFA3BE"/></g>
+  </svg></div>
+  <div class="layer l2" data-depth="18"><svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice"><g stroke="#2A1A14" stroke-width="3" opacity=".9" id="wavesBack"></g></svg></div>
+  <div class="layer l3" data-depth="34"><svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+    <defs><filter id="drop" x="-5%" y="-20%" width="110%" height="140%"><feDropShadow dx="0" dy="-10" stdDeviation="10" flood-color="#2A1A14" flood-opacity=".25"/></filter></defs>
+    <g stroke="#2A1A14" stroke-width="3" filter="url(#drop)" id="wavesFront"></g></svg></div>
+  <div class="layer dots" data-depth="4"></div>
+  <div class="layer vignette"></div>
+</div>
+
+<main class="wrap">
+  <section class="card hero">
+    <div class="sun"></div>
+    <div class="top"><span class="pill">☀ Home Studio</span><span class="pill" id="momentPill">…</span></div>
+    <div><h1 class="disp" id="greet">Salut Alex !</h1><p class="sub" id="summary">Chargement de ta journée…</p></div>
+  </section>
+
+  <div class="side">
+    <section class="card clock"><div class="t" id="clock">--:--</div><div class="d"><b id="day"></b><span id="date"></span></div></section>
+    <section class="card weather click" id="weatherCard" tabindex="0" role="button" aria-label="Détail du vent heure par heure">
+      <svg class="ico" viewBox="0 0 80 80" aria-hidden="true"><g id="wIcon"></g></svg>
+      <div><div class="disp temp" id="wTemp">–</div><div class="meta"><b>Cabannes</b> · <span id="wLabel">météo…</span><br><span id="wWind"></span></div></div>
+      <div class="drone"><span class="pill" id="droneBadge">🛸 Drone…</span></div>
+    </section>
+  </div>
+
+  <nav class="apps" aria-label="Raccourcis">
+    <a class="card app click" href="https://alexandrepey.github.io/vyreko/" target="_blank" rel="noopener" style="background:#1d1d1f;color:#fff">
+      <div class="logo" style="background:#FF7900;color:#1d1d1f;border-color:#fff">VY</div><div><h3>VYREKO</h3><p>Train. Fuel. Evolve.</p></div><div class="go">↗</div></a>
+    <a class="card app click" href="https://alexandrepey.github.io/seqnce-espacepro/app/" target="_blank" rel="noopener" style="background:var(--teal);color:var(--cream)">
+      <div class="logo" style="background:var(--cream);color:var(--ink)">S</div><div><h3>Espace Pro</h3><p>Prospection · URSSAF</p></div><div class="go">↗</div></a>
+    <a class="card app click" href="https://app.metricool.com/" target="_blank" rel="noopener" style="background:var(--mustard)">
+      <div class="logo" style="background:var(--paper)">M</div><div><h3>Metricool</h3><p>Planning des posts</p></div><div class="go">↗</div></a>
+    <a class="card app click" href="https://studio.youtube.com/" target="_blank" rel="noopener" style="background:var(--pink)">
+      <div class="logo" style="background:var(--paper)">▶</div><div><h3>YouTube Studio</h3><p>@alexandrepey-seqnce</p></div><div class="go">↗</div></a>
+  </nav>
+
+  <div class="followers" aria-label="Abonnés">
+    <section class="card fol ig1"><div class="net"><i style="background:var(--orange)"></i>Instagram</div><div class="handle">@seqnce_studio</div>
+      <div class="disp num" id="nIgS">–</div><div class="delta" id="dIgS"></div><div class="src" id="sIgS">via Metricool</div></section>
+    <section class="card fol ig2"><div class="net"><i style="background:var(--pink)"></i>Instagram</div><div class="handle">@alexandrepey_photographe</div>
+      <div class="disp num" id="nIgP">–</div><div class="delta" id="dIgP"></div><div class="src" id="sIgP">via l'API Instagram</div></section>
+    <section class="card fol yt"><div class="net"><i style="background:#FF2B2B"></i>YouTube</div><div class="handle">@alexandrepey-seqnce</div>
+      <div class="disp num" id="nYt">–</div><div class="delta" id="dYt"></div><div class="src" id="sYt">via Metricool</div></section>
+    <section class="card fol li"><div class="net"><i style="background:var(--sky)"></i>LinkedIn</div><div class="handle">Alexandre Pey</div>
+      <div class="disp num" id="nLi">–</div><div class="delta"><span id="dLi"></span><button class="btn" id="editLi">Modifier</button></div><div class="src">saisie manuelle</div></section>
+  </div>
+
+  <section class="card today">
+    <div class="label">Metricool · aujourd'hui</div>
+    <h2 class="disp" id="todayTitle">Au programme</h2>
+    <div id="posts"></div>
+    <div class="state muted" id="postsState"></div>
+  </section>
+
+  <section class="card pro">
+    <div class="label">SEQNCE Espace Pro</div>
+    <h2 class="disp">Le business</h2>
+    <div class="kpis">
+      <a class="kpi click" style="background:var(--mustard)" href="https://alexandrepey.github.io/seqnce-espacepro/app/" target="_blank" rel="noopener"><div class="label">CA <span id="moisLbl">du mois</span></div><div class="disp v" id="kCa">–</div><small>encaissé</small></a>
+      <a class="kpi click" style="background:var(--cream)" href="https://autoentrepreneur.urssaf.fr/" target="_blank" rel="noopener"><div class="label">Plafond annuel</div><div class="disp v" id="kPl">–</div><div class="bar"><span id="kBar"></span></div></a>
+      <a class="kpi click" style="background:var(--pink)" href="https://alexandrepey.github.io/seqnce-espacepro/app/" target="_blank" rel="noopener"><div class="label">Relances</div><div class="disp v" id="kRel">–</div><small id="kRelSub">à faire</small></a>
+    </div>
+    <div class="rels" id="rels"></div>
+    <div class="state" id="proState"></div>
+  </section>
+
+  <section class="card vy">
+    <div class="label">VYREKO</div>
+    <h2 class="disp">L'entraînement</h2>
+    <p style="opacity:.8;font-size:15px;max-width:420px">Ta séance du jour et ta série s'afficheront ici une fois VYREKO branché (prochaine étape).</p>
+    <div class="box"><a class="btn big" href="https://alexandrepey.github.io/vyreko/" target="_blank" rel="noopener">Ouvrir VYREKO ↗</a></div>
+  </section>
+</main>
+
+<div class="foot"><button class="btn" id="openCfg">⚙ Réglages</button><button class="btn" id="refresh">↻ Actualiser</button></div>
+<div class="toast" id="toast"></div>
+
+<dialog id="dlgWind"><h2 class="disp">Vent · 12 prochaines heures</h2><p class="help">Rafales en km/h à Cabannes. Vert : vol OK · jaune : limite · rouge : non.</p><div class="hours" id="hours"></div><div class="acts"><button class="btn big" data-close>Fermer</button></div></dialog>
+
+<dialog id="dlgLi"><h2 class="disp">LinkedIn</h2><label for="liVal">Nombre d'abonnés aujourd'hui</label><input id="liVal" type="number" inputmode="numeric" min="0">
+  <div class="acts"><button class="btn big" data-close>Annuler</button><button class="btn big" id="saveLi" style="background:var(--teal);color:var(--cream)">Enregistrer</button></div></dialog>
+
+<dialog id="dlgCfg"><h2 class="disp">Réglages</h2>
+  <p class="help">Tout reste dans le navigateur de ce PC. Rien n'est envoyé sur GitHub.</p>
+  <label for="cEp">Espace Pro : lien d'installation ou URL du serveur (/exec)</label><input id="cEp" placeholder="https://alexandrepey.github.io/seqnce-espacepro/app/#u=…&k=…">
+  <label for="cEpK">Espace Pro : clé secrète</label><input id="cEpK" type="password" autocomplete="off"><div class="help">Remplie toute seule si tu colles le lien d'installation.</div>
+  <label for="cIgId">Instagram @alexandrepey_photographe : identifiant du compte</label><input id="cIgId" inputmode="numeric">
+  <label for="cIgTok">Instagram : jeton d'accès</label><input id="cIgTok" type="password" autocomplete="off"><div class="help">On les crée ensemble via l'appli développeur Meta.</div>
+  <div class="row"><div><label for="cOk">Drone OK jusqu'à (rafales km/h)</label><input id="cOk" type="number" min="5"></div><div><label for="cLim">Limite jusqu'à</label><input id="cLim" type="number" min="5"></div></div>
+  <label for="cPlaf">Plafond annuel micro-entreprise (€)</label><input id="cPlaf" type="number" min="1000"><div class="help">Vérifie le montant de l'année sur urssaf.fr.</div>
+  <div class="acts"><button class="btn big" data-close>Annuler</button><button class="btn big" id="saveCfg" style="background:var(--orange)">Enregistrer</button></div></dialog>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const LS = { get(k, d) { try { const v = localStorage.getItem('hs.' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+             set(k, v) { try { localStorage.setItem('hs.' + k, JSON.stringify(v)); } catch (e) {} } };
+const DEF = { epUrl: '', epKey: '', igId: '', igTok: '', ok: 20, lim: 30, plafond: 77700 };
+let cfg = Object.assign({}, DEF, LS.get('cfg', {}));
+const DAYS = ['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+const MONTHS = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+const pad = n => String(n).padStart(2, '0');
+const iso = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const today = () => iso(new Date());
+const parseIso = s => { if (!s || s.length < 10) return null; const p = s.slice(0, 10).split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); };
+const fmt = n => Math.round(n).toLocaleString('fr-FR').replace(/ | /g, ' ');
+const montant = s => { const v = parseFloat(String(s || '').replace(/[^\d,.\-]/g, '').replace(',', '.')); return isNaN(v) ? 0 : v; };
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function toast(t) { const el = $('toast'); el.textContent = t; el.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => el.style.display = 'none', 2600); }
+const state = { posts: null, rel: null, drone: null };
+
+/* ---------- waves (drawn once, morphing) ---------- */
+function wave(y, a, fill, dur) {
+  const d = (o) => `M0 ${y + o[0]} C 320 ${y - 120 + o[1]}, 620 ${y + 120 + o[2]}, 960 ${y + o[3]} S 1600 ${y - 120 + o[4]}, 1920 ${y - 20 + o[5]} L1920 1080 L0 1080Z`;
+  const z = [0,0,0,0,0,0], p = [30,-70,60,-40,70,-50].map(v => v * a), q = [-25,60,-55,45,-60,40].map(v => v * a);
+  return `<path d="${d(z)}" fill="${fill}"><animate attributeName="d" dur="${dur}s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.33;.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" values="${d(z)};${d(p)};${d(q)};${d(z)}"/></path>`;
+}
+$('wavesBack').innerHTML = wave(640, 1, '#FFB71B', 9) + wave(720, 1, '#FF5C8D', 7);
+$('wavesFront').innerHTML = wave(810, 1, '#17998A', 6) + wave(900, .8, '#FF6A2B', 5);
+document.querySelectorAll('.card').forEach((c, i) => c.style.setProperty('--i', i));
+const layers = [...document.querySelectorAll('.bg .layer[data-depth]')];
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) addEventListener('mousemove', e => {
+  const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+  for (const l of layers) { const d = +l.dataset.depth; l.style.transform = `translate(${-x * d}px,${-y * d}px)`; }
+});
+
+/* ---------- clock + greeting ---------- */
+function tick() {
+  const n = new Date(), h = n.getHours();
+  $('clock').textContent = pad(h) + ':' + pad(n.getMinutes());
+  $('day').textContent = DAYS[n.getDay()];
+  $('date').textContent = n.getDate() + ' ' + MONTHS[n.getMonth()] + ' ' + n.getFullYear();
+  $('greet').textContent = h < 12 ? 'Bonjour Alex !' : h < 18 ? 'Salut Alex !' : 'Bonsoir Alex !';
+  const we = n.getDay() === 0 || n.getDay() === 6;
+  $('momentPill').textContent = we ? 'Week-end · temps libre' : h < 18 ? DAYS[n.getDay()] + ' · journée au bureau' : DAYS[n.getDay()] + ' soir · après 18h';
+}
+tick(); setInterval(tick, 10000);
+
+function summary() {
+  const parts = [];
+  if (state.posts != null) parts.push(state.posts ? `<b>${state.posts} publication${state.posts > 1 ? 's' : ''}</b> sort${state.posts > 1 ? 'ent' : ''} aujourd'hui` : 'aucune publication prévue aujourd\'hui');
+  if (state.rel != null) parts.push(state.rel ? `<b>${state.rel} relance${state.rel > 1 ? 's' : ''}</b> à faire` : 'aucune relance en attente');
+  if (state.drone) parts.push(state.drone);
+  $('summary').innerHTML = parts.length ? parts.join(', ').replace(/^./, c => c.toUpperCase()) + '.' : 'Bonne journée de création.';
+}
+
+/* ---------- count-up ---------- */
+function countTo(el, target, suffix) {
+  suffix = suffix || '';
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = fmt(target) + suffix; return; }
+  const t0 = performance.now(), dur = 1200;
+  (function step(t) { const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3); el.textContent = fmt(target * e) + suffix; if (p < 1) requestAnimationFrame(step); })(t0);
+}
+
+/* ---------- weather (Open-Meteo, free, no key) ---------- */
+const WMO = c => c === 0 ? ['ciel dégagé', 'sun'] : c <= 2 ? ['éclaircies', 'part'] : c === 3 ? ['couvert', 'cloud'] : c <= 48 ? ['brouillard', 'cloud'] :
+  c <= 67 || (c >= 80 && c <= 82) ? ['pluie', 'rain'] : c <= 77 || c === 85 || c === 86 ? ['neige', 'rain'] : ['orage', 'rain'];
+const ICONS = {
+  sun: '<g class="sunc"><circle cx="40" cy="40" r="20" fill="#FFB71B" stroke="#2A1A14" stroke-width="3"/>' + [0,45,90,135,180,225,270,315].map(a => `<line x1="40" y1="8" x2="40" y2="14" stroke="#2A1A14" stroke-width="3" stroke-linecap="round" transform="rotate(${a} 40 40)"/>`).join('') + '</g>',
+  part: '<circle class="sunc" cx="34" cy="34" r="18" fill="#FFB71B" stroke="#2A1A14" stroke-width="3"/><path d="M24 62h34a12 12 0 0 0 0-24 16 16 0 0 0-30 4 10 10 0 0 0-4 20z" fill="#FFF8EC" stroke="#2A1A14" stroke-width="3"/>',
+  cloud: '<path d="M18 60h42a14 14 0 0 0 0-28 18 18 0 0 0-34 4 12 12 0 0 0-8 24z" fill="#FFF8EC" stroke="#2A1A14" stroke-width="3"/>',
+  rain: '<path d="M18 50h42a14 14 0 0 0 0-28 18 18 0 0 0-34 4 12 12 0 0 0-8 24z" fill="#FFF8EC" stroke="#2A1A14" stroke-width="3"/><path d="M28 58l-4 10M42 58l-4 10M56 58l-4 10" stroke="#17998A" stroke-width="4" stroke-linecap="round"/>'
+};
+const droneLevel = g => g <= cfg.ok ? ['ok', '🛸 Drone OK'] : g <= cfg.lim ? ['mid', '🛸 Limite'] : ['no', '🛸 Pas de vol'];
+let hourly = null;
+async function loadWeather() {
+  try {
+    const u = 'https://api.open-meteo.com/v1/forecast?latitude=43.8597&longitude=4.9531&current=temperature_2m,weather_code,wind_speed_10m,wind_gusts_10m&hourly=wind_gusts_10m,wind_speed_10m,precipitation_probability&wind_speed_unit=kmh&timezone=Europe%2FParis&forecast_days=2';
+    const r = await fetch(u); if (!r.ok) throw new Error(r.status);
+    const j = await r.json(), c = j.current, [lbl, ico] = WMO(c.weather_code);
+    $('wTemp').textContent = Math.round(c.temperature_2m) + '°';
+    $('wLabel').textContent = lbl;
+    $('wWind').textContent = `Vent ${Math.round(c.wind_speed_10m)} km/h · rafales ${Math.round(c.wind_gusts_10m)}`;
+    $('wIcon').innerHTML = ICONS[ico];
+    const [cls, txt] = droneLevel(c.wind_gusts_10m), b = $('droneBadge');
+    b.className = 'pill ' + cls; b.textContent = txt;
+    state.drone = cls === 'ok' ? 'drone OK côté vent' : cls === 'mid' ? 'vent limite pour le drone' : 'trop de vent pour le drone';
+    hourly = j.hourly;
+  } catch (e) { $('wLabel').textContent = 'météo indisponible'; }
+  summary();
+}
+function openWind() {
+  if (!hourly) return;
+  const now = new Date(), start = hourly.time.findIndex(t => new Date(t) >= new Date(now.getFullYear(), now.getMonth(), now.getDate(), now.getHours()));
+  const idx = [...Array(12).keys()].map(i => start + i).filter(i => i >= 0 && i < hourly.time.length);
+  const max = Math.max(cfg.lim + 10, ...idx.map(i => hourly.wind_gusts_10m[i]));
+  $('hours').innerHTML = idx.map(i => { const g = hourly.wind_gusts_10m[i], [cls] = droneLevel(g);
+    return `<div><span>${Math.round(g)}</span><i class="${cls}" style="height:${Math.max(6, g / max * 130)}px"></i><span>${esc(hourly.time[i].slice(11, 13))}h</span></div>`; }).join('');
+  $('dlgWind').showModal();
+}
+$('weatherCard').addEventListener('click', openWind);
+$('weatherCard').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openWind(); } });
+
+/* ---------- Metricool files (written each morning by Claude) ---------- */
+async function getJson(path) { const r = await fetch(path + '?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw new Error(r.status); return r.json(); }
+function deltaTxt(d, label) { if (d == null || isNaN(d)) return ''; return (d >= 0 ? '▲ +' : '▼ ') + fmt(d) + ' ' + (label || 'cette semaine'); }
+async function loadStats() {
+  try {
+    const s = await getJson('data/stats.json');
+    if (s.instagram_seqnce) { countTo($('nIgS'), s.instagram_seqnce.followers); $('dIgS').textContent = deltaTxt(s.instagram_seqnce.delta7); }
+    if (s.youtube) { countTo($('nYt'), s.youtube.subscribers); $('dYt').textContent = deltaTxt(s.youtube.delta7); }
+    const when = s.updated ? 'via Metricool · ' + new Date(s.updated).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }) : 'via Metricool';
+    $('sIgS').textContent = when; $('sYt').textContent = when;
+  } catch (e) { $('sIgS').textContent = $('sYt').textContent = 'Metricool : en attente du 1er passage'; }
+}
+async function loadPosts() {
+  const box = $('posts'), st = $('postsState');
+  try {
+    const t = await getJson('data/today.json');
+    if (t.date !== today()) { box.innerHTML = '<div class="empty">Le point Metricool du jour n\'est pas encore passé.</div>'; st.textContent = ''; return; }
+    const posts = (t.posts || []).slice().sort((a, b) => String(a.time).localeCompare(String(b.time)));
+    state.posts = posts.length;
+    $('todayTitle').textContent = posts.length ? (new Date().getHours() >= 17 ? 'Ça sort ce soir' : 'Ça sort aujourd\'hui') : 'Rien de prévu';
+    box.innerHTML = posts.length ? posts.map(p => `<a class="post click" href="https://app.metricool.com/planning" target="_blank" rel="noopener"><div class="h">${esc(p.time)}</div><div><b>${esc(p.text)}</b><span>${esc(p.network)}</span></div></a>`).join('')
+      : '<div class="empty">Aucune publication programmée aujourd\'hui ✌</div>';
+    st.textContent = t.updated ? 'Mis à jour à ' + new Date(t.updated).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) : '';
+  } catch (e) { box.innerHTML = '<div class="empty">Le point Metricool du jour n\'est pas encore passé.</div>'; }
+  summary();
+}
+
+/* ---------- Instagram @alexandrepey_photographe (Graph API) + local history ---------- */
+function hist(key, value) {
+  const h = LS.get('hist.' + key, {}); h[today()] = value;
+  const keys = Object.keys(h).sort(); while (keys.length > 60) delete h[keys.shift()];
+  LS.set('hist.' + key, h);
+  const wk = new Date(); wk.setDate(wk.getDate() - 7);
+  const old = Object.keys(h).sort().filter(k => k <= iso(wk)).pop();
+  return old ? value - h[old] : null;
+}
+async function loadIgPerso() {
+  if (!cfg.igId || !cfg.igTok) { $('nIgP').textContent = '—'; $('dIgP').textContent = 'à connecter (Réglages)'; return; }
+  try {
+    const r = await fetch(`https://graph.facebook.com/v21.0/${encodeURIComponent(cfg.igId)}?fields=followers_count&access_token=${encodeURIComponent(cfg.igTok)}`);
+    const j = await r.json(); if (j.error) throw new Error(j.error.message);
+    countTo($('nIgP'), j.followers_count);
+    const d = hist('igp', j.followers_count); $('dIgP').textContent = d == null ? 'suivi démarré' : deltaTxt(d);
+  } catch (e) { $('dIgP').textContent = 'jeton à renouveler'; $('dIgP').classList.add('err'); }
+}
+
+/* ---------- LinkedIn (manual) ---------- */
+function showLi() {
+  const li = LS.get('linkedin', null);
+  if (!li) { $('nLi').textContent = '—'; $('dLi').textContent = 'à saisir'; return; }
+  $('nLi').textContent = fmt(li.value);
+  const days = Math.round((parseIso(today()) - parseIso(li.date)) / 864e5);
+  $('dLi').textContent = days === 0 ? 'MàJ aujourd\'hui' : `MàJ il y a ${days} j`;
+}
+$('editLi').addEventListener('click', () => { const li = LS.get('linkedin', null); $('liVal').value = li ? li.value : ''; $('dlgLi').showModal(); $('liVal').focus(); });
+$('saveLi').addEventListener('click', () => { const v = parseInt($('liVal').value, 10); if (!(v >= 0)) { toast('Entre un nombre.'); return; }
+  LS.set('linkedin', { value: v, date: today() }); hist('li', v); showLi(); $('dlgLi').close(); toast('LinkedIn mis à jour'); });
+
+/* ---------- Espace Pro (Apps Script) ---------- */
+const CLOS = ['Client gagné', 'Refus', 'À ne plus relancer', 'Abandonné / fermé'];
+async function epCall(fn, args) {
+  const r = await fetch(cfg.epUrl, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ k: cfg.epKey, a: fn, args: args || [] }) });
+  const j = await r.json(); if (!j.ok) throw new Error(j.error || 'Erreur'); return j.data;
+}
+async function loadPro() {
+  const st = $('proState');
+  if (!cfg.epUrl || !cfg.epKey) { st.innerHTML = 'Espace Pro pas encore relié : ouvre <b>⚙ Réglages</b> et colle ton lien d\'installation.'; return; }
+  st.textContent = 'Chargement…'; st.className = 'state muted';
+  try {
+    const D = await epCall('getData');
+    const now = new Date(), m0 = new Date(now.getFullYear(), now.getMonth(), 1), m1 = new Date(now.getFullYear(), now.getMonth() + 1, 1), y0 = new Date(now.getFullYear(), 0, 1);
+    let ca = 0, an = 0;
+    (D.recettes || []).forEach(r => { const d = parseIso(r.Date); if (!d || r.Statut === 'En attente') return; const v = montant(r.Montant); if (d >= m0 && d < m1) ca += v; if (d >= y0 && d < m1) an += v; });
+    $('moisLbl').textContent = MONTHS[now.getMonth()];
+    countTo($('kCa'), ca, ' €');
+    const pc = cfg.plafond ? an / cfg.plafond * 100 : 0;
+    $('kPl').textContent = (pc < 10 ? pc.toFixed(1).replace('.', ',') : Math.round(pc)) + ' %';
+    requestAnimationFrame(() => $('kBar').style.width = Math.min(100, pc) + '%');
+    const t = today();
+    const rels = (D.prospects || []).filter(p => p.ProchaineRelance && CLOS.indexOf(p.Statut) < 0 && p.ProchaineRelance.slice(0, 10) <= t)
+      .sort((a, b) => a.ProchaineRelance.localeCompare(b.ProchaineRelance));
+    state.rel = rels.length; countTo($('kRel'), rels.length);
+    const late = rels.filter(p => p.ProchaineRelance.slice(0, 10) < t).length;
+    $('kRelSub').textContent = late ? `dont ${late} en retard` : 'à faire aujourd\'hui';
+    const cols = ['var(--orange)', 'var(--teal)', 'var(--mustard)', 'var(--pink)'];
+    $('rels').innerHTML = rels.slice(0, 4).map((p, i) => {
+      const d = parseIso(p.ProchaineRelance), lateD = Math.round((parseIso(t) - d) / 864e5);
+      return `<div class="rel"><span class="dot" style="background:${cols[i % 4]}"></span><a href="https://alexandrepey.github.io/seqnce-espacepro/app/" target="_blank" rel="noopener">${esc(p.Entreprise)}${p.Ville ? ' · ' + esc(p.Ville) : ''}</a>
+        <em>${lateD > 0 ? 'retard ' + lateD + ' j' : 'aujourd\'hui'}</em><button class="btn" data-done="${esc(p.Id)}">✓ Fait</button></div>`; }).join('')
+      + (rels.length > 4 ? `<div class="state muted">+ ${rels.length - 4} autre${rels.length > 5 ? 's' : ''} dans Espace Pro</div>` : '')
+      + (rels.length ? '' : '<div class="empty">Aucune relance en attente 🎉</div>');
+    st.textContent = '';
+  } catch (e) { st.textContent = 'Espace Pro injoignable : ' + e.message; st.className = 'state err'; }
+  summary();
+}
+$('rels').addEventListener('click', async e => {
+  const b = e.target.closest('[data-done]'); if (!b) return;
+  b.disabled = true; b.textContent = '…';
+  try { await epCall('majProspect', [b.dataset.done, 'relance-faite']); toast('Relance notée dans Espace Pro'); loadPro(); }
+  catch (err) { b.disabled = false; b.textContent = '✓ Fait'; toast('Échec : ' + err.message); }
+});
+
+/* ---------- settings ---------- */
+$('openCfg').addEventListener('click', () => {
+  $('cEp').value = cfg.epUrl; $('cEpK').value = cfg.epKey; $('cIgId').value = cfg.igId; $('cIgTok').value = cfg.igTok;
+  $('cOk').value = cfg.ok; $('cLim').value = cfg.lim; $('cPlaf').value = cfg.plafond; $('dlgCfg').showModal();
+});
+$('cEp').addEventListener('input', () => {
+  const v = $('cEp').value.trim(), m = v.match(/#(.*)$/); if (!m) return;
+  const q = new URLSearchParams(m[1]); if (q.get('k')) $('cEpK').value = q.get('k'); if (q.get('u')) $('cEp').value = q.get('u');
+});
+$('saveCfg').addEventListener('click', () => {
+  const url = $('cEp').value.trim();
+  if (url && !/^https:\/\/script\.google(usercontent)?\.com\//.test(url)) { toast('L\'URL du serveur doit commencer par https://script.google.com/'); return; }
+  cfg = Object.assign(cfg, { epUrl: url, epKey: $('cEpK').value.trim(), igId: $('cIgId').value.trim(), igTok: $('cIgTok').value.trim(),
+    ok: +$('cOk').value || DEF.ok, lim: Math.max(+$('cLim').value || DEF.lim, +$('cOk').value || DEF.ok), plafond: +$('cPlaf').value || DEF.plafond });
+  LS.set('cfg', cfg); $('dlgCfg').close(); toast('Réglages enregistrés'); loadAll();
+});
+document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => b.closest('dialog').close()));
+
+function loadAll() { loadWeather(); loadStats(); loadPosts(); loadIgPerso(); showLi(); loadPro(); }
+$('refresh').addEventListener('click', () => { loadAll(); toast('Actualisé'); });
+loadAll();
+setInterval(loadWeather, 15 * 60e3); setInterval(() => { loadStats(); loadPosts(); loadIgPerso(); loadPro(); }, 30 * 60e3);
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
