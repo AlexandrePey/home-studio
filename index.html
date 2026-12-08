@@ -357,6 +357,101 @@ dialog .acts{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
 [data-theme=riviera] .ig1{background:#F28482}[data-theme=riviera] .ig2{background:#F4C95D}[data-theme=riviera] .li{background:#1D6FA5}
 [data-theme=riviera] .apps .app:nth-child(2){background:#1D6FA5!important}[data-theme=riviera] .apps .app:nth-child(3){background:#F4C95D!important}[data-theme=riviera] .apps .app:nth-child(4){background:#E63946!important;color:#fff}
 [data-theme=riviera] .clock{background:#14213D}[data-theme=riviera] .clock .t{color:#F4C95D}[data-theme=riviera] .clock .d b{color:#F28482}
+@font-face{font-family:"Inter";src:url("fonts/inter-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Inter";src:url("fonts/inter-latin-600-normal.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Inter";src:url("fonts/inter-latin-800-normal.woff2") format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Space Grotesk";src:url("fonts/space-grotesk-latin-500-normal.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Space Grotesk";src:url("fonts/space-grotesk-latin-700-normal.woff2") format("woff2");font-weight:700;font-display:swap}
+
+/* ================= THÈMES CORPORATE (base commune) ================= */
+[data-corp]{--fd:"Inter",system-ui,sans-serif;--fb:"Inter",system-ui,sans-serif;--fm:"DM Mono",monospace;--line:1px solid var(--bd);--r:16px;
+  --shadow:0 1px 2px rgba(16,24,40,.06),0 8px 24px -12px rgba(16,24,40,.18)}
+[data-corp] body{background:var(--bg);color:var(--text)}
+[data-corp] .bg .l2,[data-corp] .bg .l3,[data-corp] .bg .dots,[data-corp] .bg .vignette,[data-corp] .sun{display:none}
+[data-corp] .bg .l1{display:var(--blobs,none)}
+[data-corp] .disp{font-weight:800;letter-spacing:-.03em;line-height:1.02}
+[data-corp] .card{background:var(--paper)!important;color:var(--text)!important;border:var(--line)!important;box-shadow:var(--shadow);animation-duration:.5s}
+[data-corp] .click:hover,[data-corp] .click:focus-visible{transform:translateY(-2px);box-shadow:0 2px 4px rgba(16,24,40,.06),0 18px 36px -14px rgba(16,24,40,.28)}
+[data-corp] .label{color:var(--muted);letter-spacing:.08em;font-size:11px}
+[data-corp] .hero{justify-content:space-between}
+[data-corp] .hero h1{color:var(--text);-webkit-text-stroke:0;text-shadow:none;font-size:clamp(34px,5.4vh,64px)}
+[data-corp] .hero h1::after{content:"";display:block;width:56px;height:5px;border-radius:3px;background:var(--accent);margin-top:clamp(8px,1.3vh,14px)}
+[data-corp] .hero .sub{color:var(--muted)}[data-corp] .hero .sub b{color:var(--text)}
+[data-corp] .pill,[data-corp] .btn,[data-corp] .go{border:1px solid var(--bd);background:var(--soft);color:var(--text);box-shadow:none!important;border-radius:10px}
+[data-corp] .pill{border-radius:99px}
+[data-corp] .go{border-radius:50%;background:var(--soft)}
+[data-corp] .clock .t{color:var(--text);font-weight:500}
+[data-corp] .clock .d b{font-family:var(--fd);font-weight:800;color:var(--accent);font-size:24px}
+[data-corp] .weather .temp{color:var(--text)}
+[data-corp] .weather .pill.ok{background:#DCFCE7!important;color:#166534;border-color:#BBF7D0}
+[data-corp] .weather .pill.mid{background:#FEF3C7!important;color:#92400E;border-color:#FDE68A}
+[data-corp] .weather .pill.no{background:#FEE2E2!important;color:#991B1B;border-color:#FECACA}
+[data-corp] .app .logo{background:var(--soft)!important;color:var(--accent)!important;border:1px solid var(--bd)!important;border-radius:12px;font-family:var(--fd);font-weight:800;font-size:22px}
+[data-corp] .apps .app:nth-child(1) .logo{background:#FF7900!important;color:#1d1d1f!important;border-color:#FF7900!important}
+[data-corp] .app p{color:var(--muted);opacity:1}
+[data-corp] .fol .net{font-weight:600}
+[data-corp] .fol .net i{border:0;border-radius:6px;width:10px;height:10px}
+[data-corp] .fol .handle,[data-corp] .fol .src{color:var(--muted);opacity:1}
+[data-corp] .fol .num{color:var(--text)}
+[data-corp] .fol .delta{color:var(--up)}
+[data-corp] .kpi{background:var(--soft)!important;border:1px solid var(--bd);color:var(--text)}
+[data-corp] .kpi:first-child .v{color:var(--accent)}[data-corp] .kpi:last-child .v{color:var(--accent2)}
+[data-corp] .kpi small{color:var(--muted);opacity:1}
+[data-corp] .bar{border:0;background:var(--bd);height:8px}[data-corp] .bar span{background:var(--accent)}
+[data-corp] .post{background:var(--soft);border:1px solid var(--bd);animation:none}
+[data-corp] .post .h{background:var(--accent);color:#fff}
+[data-corp] .empty{border:1px dashed var(--bd);color:var(--muted)}
+[data-corp] .rel{border-bottom:1px solid var(--bd)}[data-corp] .rel .dot{border:0}
+[data-corp] .vy{background:#16161A!important;color:#fff!important;border-color:#16161A!important}
+[data-corp] .vy .btn{background:#FF7900;color:#16161A;border-color:#FF7900;box-shadow:none}
+[data-corp] .vy .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+[data-corp] dialog{background:var(--paper);color:var(--text);border:1px solid var(--bd);border-radius:18px;box-shadow:0 24px 60px -20px rgba(0,0,0,.4)}
+[data-corp] dialog input,[data-corp] dialog select{border:1px solid var(--bd);background:var(--soft);color:var(--text)}
+[data-corp] .hours i{border:0;border-radius:6px}
+
+/* --- Monochrome --- */
+:root[data-theme=c-mono]{--bg:#F5F5F4;--paper:#FFFFFF;--soft:#FAFAF9;--text:#111111;--muted:#71717A;--bd:#E7E5E4;--accent:#FF4F00;--accent2:#111111;--up:#15803D;--ink:#111}
+/* --- Bleu corporate --- */
+:root[data-theme=c-bleu]{--bg:#EEF2F7;--paper:#FFFFFF;--soft:#F6F8FB;--text:#0F1B33;--muted:#5B6B85;--bd:#DCE3EE;--accent:#1F5EFF;--accent2:#0EA5A4;--up:#0E9F6E;--ink:#0F1B33}
+:root[data-theme=c-bleu] .hero{background:linear-gradient(120deg,#1F5EFF 0%,#3B7BFF 55%,#6AA3FF 100%)!important;color:#fff!important;border:0!important}
+:root[data-theme=c-bleu] .hero h1{color:#fff}:root[data-theme=c-bleu] .hero h1::after{background:#fff}
+:root[data-theme=c-bleu] .hero .sub,:root[data-theme=c-bleu] .hero .sub b{color:rgba(255,255,255,.92)}
+:root[data-theme=c-bleu] .hero .pill,:root[data-theme=c-bleu] .hero .btn{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.3);color:#fff}
+/* --- Verre bordeaux (inspiré de la vidéo) --- */
+:root[data-theme=c-verre]{--bg:#E9D4CF;--paper:rgba(255,250,248,.55);--soft:rgba(255,255,255,.45);--text:#3A1020;--muted:#7D5560;--bd:rgba(255,255,255,.65);--accent:#8E1B3A;--accent2:#C2410C;--up:#8E1B3A;--ink:#3A1020;
+  --blobs:block;--g1:#B8324F;--g2:#C9516A;--g3:#E07A8E;--g4:#F2A9A0;--g5:#D98C6A;--g6:#F3C2A8;--r:22px}
+:root[data-theme=c-verre] .bg .l1 svg{filter:blur(60px)}
+:root[data-theme=c-verre] .bg .l1 g{opacity:.85}
+:root[data-theme=c-verre] .card{backdrop-filter:blur(22px) saturate(1.3);-webkit-backdrop-filter:blur(22px) saturate(1.3)}
+:root[data-theme=c-verre] .hero{background:linear-gradient(135deg,rgba(142,27,58,.92),rgba(194,65,95,.78))!important;color:#fff!important}
+:root[data-theme=c-verre] .hero h1{color:#fff}:root[data-theme=c-verre] .hero h1::after{background:#FFD1C2}
+:root[data-theme=c-verre] .hero .sub,:root[data-theme=c-verre] .hero .sub b{color:rgba(255,255,255,.92)}
+:root[data-theme=c-verre] .hero .pill,:root[data-theme=c-verre] .hero .btn{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.35);color:#fff}
+:root[data-theme=c-verre] .vy{background:rgba(30,12,18,.78)!important}
+/* --- Ardoise (sombre) --- */
+:root[data-theme=c-ardoise]{--bg:#0B0D12;--paper:#12161F;--soft:#171C27;--text:#E6E8EE;--muted:#8A93A6;--bd:#232836;--accent:#8B6CFF;--accent2:#22D3EE;--up:#34D399;--ink:#E6E8EE;
+  --fd:"Space Grotesk",system-ui,sans-serif;--shadow:0 0 0 1px rgba(255,255,255,.02),0 12px 30px -16px rgba(0,0,0,.8);--blobs:block;--g1:#1C1640;--g2:#21194D;--g3:#271D5C;--g4:#2E2270;--g5:#0E2A33;--g6:#103540}
+:root[data-theme=c-ardoise] .bg .l1 svg{filter:blur(70px)}
+:root[data-theme=c-ardoise] .click:hover{box-shadow:0 0 0 1px var(--accent),0 18px 40px -16px rgba(139,108,255,.45)}
+:root[data-theme=c-ardoise] .weather .pill.ok{background:rgba(52,211,153,.12)!important;color:#34D399;border-color:rgba(52,211,153,.35)}
+:root[data-theme=c-ardoise] .weather .pill.mid{background:rgba(251,191,36,.12)!important;color:#FBBF24;border-color:rgba(251,191,36,.35)}
+:root[data-theme=c-ardoise] .weather .pill.no{background:rgba(248,113,113,.12)!important;color:#F87171;border-color:rgba(248,113,113,.35)}
+:root[data-theme=c-ardoise] .weather .ico path{fill:#2A3142}
+:root[data-theme=c-ardoise] .vy{background:#0F1218!important;border-color:#2A2F3D!important}
+/* --- Éditorial suisse --- */
+:root[data-theme=c-suisse]{--bg:#FAFAF7;--paper:#FAFAF7;--soft:#F1F0EA;--text:#111;--muted:#6B6B6B;--bd:#111;--accent:#E10600;--accent2:#111;--up:#111;--ink:#111;--r:0px;--shadow:none}
+:root[data-theme=c-suisse] .card{border-width:0 0 0 0!important;border-top:2px solid #111!important;padding-left:0;padding-right:0;background:transparent!important}
+:root[data-theme=c-suisse] .wrap{column-gap:clamp(18px,2vw,34px)}
+:root[data-theme=c-suisse] .hero{background:#E10600!important;color:#fff!important;border:0!important;padding:clamp(18px,2.6vh,30px) 34px}
+:root[data-theme=c-suisse] .hero h1{color:#fff;font-size:clamp(44px,8vh,104px)}:root[data-theme=c-suisse] .hero h1::after{display:none}
+:root[data-theme=c-suisse] .hero .sub,:root[data-theme=c-suisse] .hero .sub b{color:#fff}
+:root[data-theme=c-suisse] .hero .pill,:root[data-theme=c-suisse] .hero .btn{background:transparent;border-color:#fff;color:#fff;border-radius:0}
+:root[data-theme=c-suisse] .pill,:root[data-theme=c-suisse] .btn,:root[data-theme=c-suisse] .go,:root[data-theme=c-suisse] .app .logo,:root[data-theme=c-suisse] .kpi,:root[data-theme=c-suisse] .post,:root[data-theme=c-suisse] .empty,:root[data-theme=c-suisse] dialog{border-radius:0}
+:root[data-theme=c-suisse] .fol .num,:root[data-theme=c-suisse] .kpi .v{font-size:clamp(40px,6.4vh,78px);letter-spacing:-.05em}
+:root[data-theme=c-suisse] .kpi{background:transparent!important;border:0;border-left:2px solid #111;padding-left:14px}
+:root[data-theme=c-suisse] .click:hover{transform:none;box-shadow:none;background:#F1F0EA!important}
+:root[data-theme=c-suisse] .vy{background:#111!important;padding-left:22px;padding-right:22px}
+:root[data-theme=c-suisse] .clock,:root[data-theme=c-suisse] .weather,:root[data-theme=c-suisse] .today,:root[data-theme=c-suisse] .pro{padding-left:4px!important;padding-right:4px!important}
 </style>
 </head>
 <body>
@@ -461,7 +556,7 @@ dialog .acts{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
   <label for="cEpK">Espace Pro : clé secrète</label><input id="cEpK" type="password" autocomplete="off"><div class="help">Remplie toute seule si tu colles le lien d'installation.</div>
   <label for="cIgId">Instagram @alexandrepey_photographe : identifiant du compte (si Meta l'affiche)</label><input id="cIgId" inputmode="numeric" placeholder="ex. 17841400000000000">
   <label for="cIgTok">Instagram @alexandrepey_photographe : jeton d'accès</label><input id="cIgTok" type="password" autocomplete="off"><div class="help">Généré dans l'appli développeur Meta. Il se prolonge tout seul tant que tu ouvres le tableau de bord au moins une fois par mois.</div>
-  <label for="cTheme">Thème</label><select id="cTheme"><option value="pop">70s Pop (jour)</option><option value="nuit">70s Nuit</option><option value="synth">Synthwave 84</option><option value="bureau">Bureau 98</option><option value="film">Pellicule</option><option value="lavande">Lavande</option><option value="memphis">Memphis 80s</option><option value="riviera">Riviera 60s</option></select><div class="help">Aperçu immédiat. « Annuler » revient au thème précédent.</div>
+  <label for="cTheme">Thème</label><select id="cTheme"><optgroup label="Rétro"><option value="pop">70s Pop (jour)</option><option value="nuit">70s Nuit</option><option value="synth">Synthwave 84</option><option value="bureau">Bureau 98</option><option value="film">Pellicule</option><option value="lavande">Lavande</option><option value="memphis">Memphis 80s</option><option value="riviera">Riviera 60s</option></optgroup><optgroup label="Corporate"><option value="c-mono">Monochrome</option><option value="c-bleu">Bleu corporate</option><option value="c-verre">Verre bordeaux</option><option value="c-ardoise">Ardoise (sombre)</option><option value="c-suisse">Éditorial suisse</option></optgroup></select><div class="help">Aperçu immédiat. « Annuler » revient au thème précédent.</div>
   <div class="row"><div><label for="cOk">Drone OK jusqu'à (rafales km/h)</label><input id="cOk" type="number" min="5"></div><div><label for="cLim">Limite jusqu'à</label><input id="cLim" type="number" min="5"></div></div>
   <label for="cPlaf">Plafond annuel micro-entreprise (€)</label><input id="cPlaf" type="number" min="1000"><div class="help">Vérifie le montant de l'année sur urssaf.fr.</div>
   <div class="acts"><button class="btn big" data-close>Annuler</button><button class="btn big" id="saveCfg" style="background:var(--orange)">Enregistrer</button></div></dialog>
@@ -474,8 +569,9 @@ const LS = { get(k, d) { try { const v = localStorage.getItem('hs.' + k); return
 const EP_URL = 'https://script.google.com/macros/s/AKfycbyP8bYGyb6Idgt8nsQafi8XWnBNUaGNDmbtOG_ToAn4Zgc7yuu8T3nffC3RxOuMhg7wOg/exec'; // URL publique du serveur Espace Pro (déjà dans son dépôt)
 const DEF = { theme: 'pop', epUrl: EP_URL, epKey: '', igId: '', igTok: '', ok: 20, lim: 30, plafond: 77700 };
 let cfg = Object.assign({}, DEF, LS.get('cfg', {}));
-const THEME_COLOR = { pop: '#FF6A2B', nuit: '#1C120E', synth: '#12062A', bureau: '#6FA8A0', film: '#121110', lavande: '#9C7BC9', memphis: '#FFFFFF', riviera: '#1D6FA5' };
+const THEME_COLOR = { pop: '#FF6A2B', nuit: '#1C120E', synth: '#12062A', bureau: '#6FA8A0', film: '#121110', lavande: '#9C7BC9', memphis: '#FFFFFF', riviera: '#1D6FA5', 'c-mono': '#F5F5F4', 'c-bleu': '#1F5EFF', 'c-verre': '#8E1B3A', 'c-ardoise': '#0B0D12', 'c-suisse': '#E10600' };
 function applyTheme(t) { t = THEME_COLOR[t] ? t : 'pop'; if (t === 'pop') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = t;
+  if (t.startsWith('c-')) document.documentElement.dataset.corp = '1'; else delete document.documentElement.dataset.corp;
   const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = THEME_COLOR[t]; }
 applyTheme(cfg.theme);
 const DAYS = ['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
