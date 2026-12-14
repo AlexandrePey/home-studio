@@ -162,6 +162,55 @@ dialog .acts{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
 .hours i{display:block;width:100%;border:2px solid var(--ink);border-radius:6px 6px 2px 2px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--cream);padding:10px 18px;border-radius:99px;font-weight:700;z-index:20;display:none}
 
+/* ---------- Projets en cours + Avant tournage ---------- */
+.tools .btn.hot{background:var(--orange);color:var(--paper);animation:hotpulse 1.6s ease-in-out infinite}
+@keyframes hotpulse{50%{transform:translateY(-2px)}}
+#dlgProj,#dlgShoot{width:min(1080px,95vw);max-height:90vh;padding:0;overflow:hidden}
+#dlgShoot{width:min(640px,94vw)}
+#dlgProj,#dlgShoot,#dlgMi{-webkit-backdrop-filter:blur(28px) saturate(1.2);backdrop-filter:blur(28px) saturate(1.2)}
+#dlgProj[open],#dlgShoot[open]{display:flex;flex-direction:column}
+.dh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:20px 24px 14px;border-bottom:2px solid color-mix(in srgb,currentColor 35%,transparent)}
+.dh h2{margin:0}.dh .sp{flex:1}
+.dh .src{font-size:13px;opacity:.7;width:100%}
+.db{overflow:auto;padding:16px 24px 22px;flex:1}
+.mi{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.6fr) auto auto;gap:16px;align-items:center;padding:12px 4px;border-bottom:2px dotted color-mix(in srgb,currentColor 30%,transparent)}
+.mi .who small{display:block;font-family:var(--fm);font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+.mi .who b{font-size:17px}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.steps button,.steps span{border:2px solid currentColor;border-radius:8px;padding:5px 2px;font-size:12px;font-weight:700;background:transparent;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.45}
+.steps .on{opacity:1;background:var(--teal);color:var(--paper);border-color:var(--teal)}
+.steps .cur{opacity:1;background:var(--orange);color:var(--paper);border-color:var(--orange)}
+.steps button:hover{opacity:1}
+.due{font-family:var(--fm);font-size:13px;text-align:right;white-space:nowrap}
+.due b{display:block;font-size:15px}
+.due.late{color:#C62828}.due.soon{color:#E65100}
+.mi .acts2{display:flex;gap:6px}
+.lv{grid-column:1/-1;display:none;padding:2px 0 6px}
+.mi.open .lv{display:grid;grid-template-columns:subgrid;row-gap:6px;column-gap:16px;align-items:center}
+.lv .row2{display:contents}.lv .row2>span{grid-column:1;padding-left:18px;font-size:15px}.lv .row2 .steps{grid-column:2}
+.lv .row2 .steps button{padding:3px 2px;font-size:11px}
+.prog{height:6px;border-radius:3px;background:color-mix(in srgb,currentColor 15%,transparent);margin-top:6px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--teal)}
+.grp{font-family:var(--fm);font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.75;margin:18px 0 4px}
+.grp:first-child{margin-top:0}
+details.done summary{cursor:pointer;font-weight:700;margin-top:18px}
+#dlgMi textarea{width:100%;font:15px var(--fb);border:2px solid var(--ink);border-radius:10px;padding:10px 12px;background:#fff;min-height:90px;color:#222}
+#dlgMi .gen{display:flex;gap:8px;align-items:center;margin-top:6px;font-size:14px}
+#dlgMi .gen input{width:80px}#dlgMi .gen input+input{width:auto;flex:1}
+.ck{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:transparent;border:0;border-bottom:2px dotted color-mix(in srgb,currentColor 25%,transparent);padding:10px 2px;font-size:16px}
+.ck i{flex:none;width:26px;height:26px;border:2.5px solid currentColor;border-radius:8px;display:grid;place-items:center;font-style:normal;font-weight:800;transition:background .15s,transform .15s}
+.ck[aria-pressed=true] i{background:var(--teal);border-color:var(--teal);color:var(--paper);transform:scale(1.08)}
+.ck[aria-pressed=true] span{text-decoration:line-through;opacity:.55}
+.ck .x{margin-left:auto;opacity:.6;display:none}
+#dlgShoot.edit .ck .x{display:inline-flex}
+.shootbar{display:flex;align-items:center;gap:12px;margin:0 0 6px}
+.shootbar .prog{flex:1;height:10px;margin:0}
+.shootev{font-size:15px;margin-bottom:12px}
+.addck{display:none;gap:8px;margin-top:12px}#dlgShoot.edit .addck{display:flex}
+.addck select{width:auto}
+.allok{border:2px dashed currentColor;border-radius:14px;padding:12px;text-align:center;font-weight:700;margin-top:12px}
+@media (max-width:760px){.mi{grid-template-columns:minmax(0,1fr) auto}.mi .steps{grid-column:1/-1;grid-row:2}}
+
 /* PC only: below 1100px wide the page scrolls instead of fitting one screen */
 @media (max-width:1100px),(max-height:620px){.wrap{height:auto;grid-template-rows:none}.hero,.side,.followers,.today,.pro,.vy{grid-column:span 12}.apps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
@@ -869,7 +918,7 @@ dialog .acts{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
   <section class="card hero">
     <div class="sun"></div>
     <div class="top"><span class="pill">☀ Home Studio</span><span class="pill" id="momentPill">…</span>
-      <div class="tools"><button class="btn" id="fsBtn" title="Plein écran (touche F)">⛶ <span>Plein écran</span></button><button class="btn" id="refresh" title="Actualiser">↻</button><button class="btn" id="openCfg" title="Réglages">⚙</button></div></div>
+      <div class="tools"><button class="btn" id="projBtn" title="Projets en cours">🎬 <span>Projets</span></button><button class="btn" id="shootBtn" title="Check-list avant tournage">☑ <span id="shootLbl">Tournage</span></button><button class="btn" id="fsBtn" title="Plein écran (touche F)">⛶ <span>Plein écran</span></button><button class="btn" id="refresh" title="Actualiser">↻</button><button class="btn" id="openCfg" title="Réglages">⚙</button></div></div>
     <div><h1 class="disp" id="greet">Salut Alex !</h1><p class="sub" id="summary">Chargement de ta journée…</p></div>
   </section>
 
@@ -934,6 +983,27 @@ dialog .acts{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
 </main>
 
 <div class="toast" id="toast"></div>
+
+<dialog id="dlgProj"><div class="dh"><h2 class="disp">Projets en cours</h2><span class="sp"></span><button class="btn big" id="miNew">+ Nouvelle mission</button><button class="btn big" data-close>Fermer ✕</button><div class="src" id="miSrc"></div></div>
+  <div class="db" id="miList"></div></dialog>
+
+<dialog id="dlgMi"><h2 class="disp" id="miTitle">Nouvelle mission</h2>
+  <label for="miClient">Client</label><input id="miClient" list="miClients" autocomplete="off" placeholder="Tape ou choisis un client d'Espace Pro"><datalist id="miClients"></datalist>
+  <div class="help" id="miClientHelp"></div>
+  <label for="miName">Mission</label><input id="miName" placeholder="ex. Salon : 10 pitchs exposants">
+  <div class="row"><div><label for="miDue">Échéance</label><input id="miDue" type="date"></div><div><label for="miStage">Étape</label><select id="miStage"></select></div></div>
+  <label for="miLv">Livrables (un par ligne, facultatif)</label><textarea id="miLv" placeholder="Pitch 1&#10;Pitch 2&#10;…"></textarea>
+  <div class="gen">Générer <input id="miGenN" type="number" min="1" max="100" value="10"> × <input id="miGenP" value="Pitch"><button class="btn" id="miGen" type="button">OK</button></div>
+  <div class="help">Avec des livrables, chacun a sa propre étape et la mission suit le plus en retard.</div>
+  <div class="acts"><button class="btn big" id="miDel" style="margin-right:auto">Supprimer</button><button class="btn big" data-close>Annuler</button><button class="btn big" id="miSave" style="background:var(--teal);color:var(--cream)">Enregistrer</button></div></dialog>
+
+<dialog id="dlgShoot"><div class="dh"><h2 class="disp">Avant tournage</h2><span class="sp"></span><button class="btn big" data-close>Fermer ✕</button></div>
+  <div class="db"><div class="shootev" id="shootEv"></div>
+    <div class="shootbar"><div class="prog"><i id="shootProg"></i></div><b id="shootCount">0/0</b></div>
+    <div id="shootList"></div><div id="shootOk"></div>
+    <div class="addck"><select id="ckGrp"></select><input id="ckNew" placeholder="Nouvel élément"><button class="btn big" id="ckAdd">Ajouter</button></div>
+    <div class="acts"><button class="btn big" id="ckEdit" style="margin-right:auto">Modifier la liste</button><button class="btn big" id="ckReset">Tout remettre à zéro</button></div></div></dialog>
+
 
 <dialog id="dlgWind"><h2 class="disp">Vent · 12 prochaines heures</h2><p class="help">Rafales en km/h à Cabannes. Vert : vol OK · jaune : limite · rouge : non.</p><div class="hours" id="hours"></div><div class="acts"><button class="btn big" data-close>Fermer</button></div></dialog>
 
@@ -1012,6 +1082,8 @@ function summary() {
   const parts = [];
   if (state.posts != null) parts.push(state.posts ? `<b>${state.posts} publication${state.posts > 1 ? 's' : ''}</b> sort${state.posts > 1 ? 'ent' : ''} aujourd'hui` : 'aucune publication prévue aujourd\'hui');
   if (state.rel != null) parts.push(state.rel ? `<b>${state.rel} relance${state.rel > 1 ? 's' : ''}</b> à faire` : 'aucune relance en attente');
+  if (state.shoot) parts.push(state.shoot);
+  if (state.mi) parts.push(state.mi);
   if (state.vy) parts.push(state.vy);
   if (state.drone) parts.push(state.drone);
   $('summary').innerHTML = parts.length ? parts.join(', ').replace(/^./, c => c.toUpperCase()) + '.' : 'Bonne journée de création.';
@@ -1150,6 +1222,7 @@ async function loadPro() {
   st.textContent = 'Chargement…'; st.className = 'state muted';
   try {
     const D = await epCall('getData');
+    try { shootFromData(D); missionsFromData(D); } catch (x) { console.warn(x); }
     const now = new Date(), m0 = new Date(now.getFullYear(), now.getMonth(), 1), m1 = new Date(now.getFullYear(), now.getMonth() + 1, 1), y0 = new Date(now.getFullYear(), 0, 1);
     let ca = 0, an = 0;
     (D.recettes || []).forEach(r => { const d = parseIso(r.Date); if (!d || r.Statut === 'En attente') return; const v = montant(r.Montant); if (d >= m0 && d < m1) ca += v; if (d >= y0 && d < m1) an += v; });
@@ -1232,6 +1305,170 @@ function loadVy() {
 }
 $('vyOpen').addEventListener('click', () => { vyStyle(); $('dlgVy').showModal(); });
 $('dlgVy').addEventListener('close', () => setTimeout(readVy, 300));
+
+/* ---------- Avant tournage (check-list, s'ouvre seule le jour d'un tournage de l'agenda) ---------- */
+const CK_GROUPS = ['Image', 'Drone', 'Son', 'Divers'];
+const CK_DEF = [
+  ['Image', 'Batteries Sony A7 V chargées (+ rechange)'], ['Image', 'Cartes de l\'A7 V vidées et formatées'], ['Image', 'Objectifs choisis, lentilles propres'], ['Image', 'Filtres ND dans le sac'],
+  ['Drone', 'Batteries DJI Neo 2 chargées'], ['Drone', 'Carte du Neo 2 vidée'], ['Drone', 'Vent et zone de vol vérifiés'],
+  ['Son', 'DJI Mic Mini 2 chargé (émetteurs + récepteur)'], ['Son', 'Bonnettes anti-vent'],
+  ['Divers', 'Trépied / stabilisateur'], ['Divers', 'Batterie externe et câbles'], ['Divers', 'Adresse, horaire et contact du client']
+].map((x, i) => ({ id: 'd' + i, g: x[0], t: x[1] }));
+const SHOOT_RE = /tournage|shooting|captation|prise de vue|\btourner\b/i, SHOOT_NOT = /visio|appel|\bcall\b|r[ée]union|\bmeet\b|t[ée]l[ée]phon/i;
+let ckList = LS.get('shootList', null) || CK_DEF;
+let ck = LS.get('shootState', { key: '', end: 0, title: '', done: {} });
+const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
+function evEnd(e) { const d = parseIso(e.Date); if (!d) return 0; const hm = /^\d{1,2}:\d{2}$/.test(e.Fin || '') ? e.Fin : /^\d{1,2}:\d{2}$/.test(e.Debut || '') ? e.Debut : '';
+  if (!hm) return d.getTime() + 864e5 - 1; const p = hm.split(':'); d.setHours(+p[0], +p[1]); return d.getTime() + (e.Fin ? 0 : 2 * 36e5); }
+function findShoot(D) {
+  const all = [].concat(D.events || [], (D.google && D.google.Events) || []).filter(e => e && e.Date && e.Statut !== 'Fait' && SHOOT_RE.test(e.Titre || '') && !SHOOT_NOT.test(e.Titre || ''));
+  const t = today(), dm = iso(new Date(Date.now() + 864e5)), now = Date.now();
+  return all.filter(e => e.Date.slice(0, 10) >= t && e.Date.slice(0, 10) <= dm && evEnd(e) > now).sort((a, b) => (a.Date + (a.Debut || '')).localeCompare(b.Date + (b.Debut || '')))[0] || null;
+}
+function ckSave() { LS.set('shootState', ck); }
+function ckCheckReset() { if (ck.end && Date.now() > ck.end) { ck = { key: '', end: 0, title: '', done: {} }; ckSave(); } } // tournage terminé : tout repart à zéro
+function ckStats() { const n = ckList.length, d = ckList.filter(x => ck.done[x.id]).length; return { n, d }; }
+function ckRender() {
+  ckCheckReset();
+  const s = ckStats();
+  $('shootCount').textContent = s.d + '/' + s.n; $('shootProg').style.width = (s.n ? s.d / s.n * 100 : 0) + '%';
+  $('shootEv').innerHTML = ck.key ? `🎬 <b>${esc(ck.title)}</b> · ${esc(ck.when || '')}<br><span class="muted">Tout se remet à zéro tout seul après ce tournage.</span>` : '<span class="muted">Aucun tournage repéré aujourd\'hui ou demain dans ton agenda. Tu peux cocher quand même, et remettre à zéro à la main.</span>';
+  $('shootList').innerHTML = CK_GROUPS.map(g => { const it = ckList.filter(x => x.g === g); if (!it.length) return '';
+    return `<div class="grp">${esc(g)}</div>` + it.map(x => `<button class="ck" data-ck="${esc(x.id)}" aria-pressed="${!!ck.done[x.id]}"><i>${ck.done[x.id] ? '✓' : ''}</i><span>${esc(x.t)}</span><em class="x btn" data-rm="${esc(x.id)}" title="Retirer">✕</em></button>`).join(''); }).join('');
+  $('shootOk').innerHTML = s.n && s.d === s.n ? '<div class="allok">Tout est prêt. Bon tournage ! 🎥</div>' : '';
+  shootBtnState();
+}
+function shootBtnState() {
+  const s = ckStats(), b = $('shootBtn');
+  if (ck.key) { const tm = ck.date === today(); $('shootLbl').textContent = (tm ? 'Tournage aujourd\'hui' : 'Tournage demain') + ' ' + s.d + '/' + s.n; b.classList.toggle('hot', s.d < s.n);
+    state.shoot = `🎬 « ${esc(ck.title)} » ${tm ? 'aujourd\'hui' : 'demain'}${s.d < s.n ? ` (check-list ${s.d}/${s.n})` : ', matériel prêt'}`; }
+  else { $('shootLbl').textContent = 'Tournage'; b.classList.remove('hot'); state.shoot = null; }
+}
+function shootFromData(D) {
+  ckCheckReset();
+  const e = findShoot(D);
+  if (e) { const id = e.Id || (e.Date + e.Titre);
+    if (ck.key !== id) ck = { key: id, done: ck.key ? {} : ck.done, title: e.Titre };   // cases cochées « à la main » avant gardées
+    Object.assign(ck, { title: e.Titre, date: e.Date.slice(0, 10), end: evEnd(e), when: (e.Date.slice(0, 10) === today() ? 'aujourd\'hui' : 'demain') + (e.Debut ? ' à ' + e.Debut.replace(':', 'h') : '') + (e.Lieu ? ' · ' + e.Lieu : '') });
+    ckSave();
+    const s = ckStats(), k = id + '|' + today();
+    if (s.d < s.n && LS.get('shootAuto', '') !== k && !document.querySelector('dialog[open]')) { LS.set('shootAuto', k); ckRender(); $('dlgShoot').showModal(); }
+  } else if (ck.key && !ck.end) { ck.key = ''; ckSave(); }
+  shootBtnState(); summary();
+}
+$('shootBtn').addEventListener('click', () => { ckRender(); $('dlgShoot').showModal(); });
+$('shootList').addEventListener('click', e => {
+  const rm = e.target.closest('[data-rm]');
+  if (rm) { ckList = ckList.filter(x => x.id !== rm.dataset.rm); LS.set('shootList', ckList); delete ck.done[rm.dataset.rm]; ckSave(); ckRender(); return; }
+  const b = e.target.closest('[data-ck]'); if (!b || $('dlgShoot').classList.contains('edit')) return;
+  if (ck.done[b.dataset.ck]) delete ck.done[b.dataset.ck]; else ck.done[b.dataset.ck] = 1;
+  ckSave(); ckRender(); summary();
+});
+$('ckReset').addEventListener('click', () => { ck.done = {}; ckSave(); ckRender(); summary(); toast('Check-list remise à zéro'); });
+$('ckGrp').innerHTML = CK_GROUPS.map(g => `<option>${g}</option>`).join('');
+$('ckEdit').addEventListener('click', () => { const on = $('dlgShoot').classList.toggle('edit'); $('ckEdit').textContent = on ? 'Terminer' : 'Modifier la liste'; });
+$('ckAdd').addEventListener('click', () => { const t = $('ckNew').value.trim(); if (!t) return; ckList = ckList.concat({ id: uid(), g: $('ckGrp').value, t }); LS.set('shootList', ckList); $('ckNew').value = ''; ckRender(); });
+$('dlgShoot').addEventListener('close', () => { $('dlgShoot').classList.remove('edit'); $('ckEdit').textContent = 'Modifier la liste'; });
+shootBtnState();
+
+/* ---------- Projets en cours (clients lus dans Espace Pro) ---------- */
+const STAGES = ['Dérush', 'Montage', 'V1', 'Retours', 'Livré'];
+const MI = { mode: 'local', list: LS.get('missions', []), clients: [] };
+$('miStage').innerHTML = STAGES.map((s, i) => `<option value="${i}">${s}</option>`).join('');
+const miStage = m => m.Livrables && m.Livrables.length ? Math.min.apply(null, m.Livrables.map(l => +l.Etape || 0)) : +m.Etape || 0;
+async function missionsFromData(D) {
+  const cl = {}; (D.prospects || []).filter(p => p.Statut === 'Client gagné').forEach(p => cl[(p.Entreprise || '').trim().toLowerCase()] = { id: p.Id, nom: p.Entreprise });
+  (D.recettes || []).forEach(r => { const k = (r.Client || '').trim().toLowerCase(); if (k && !cl[k]) cl[k] = { id: r.ProspectId || '', nom: r.Client.trim() }; });
+  MI.clients = Object.values(cl).filter(c => c.nom).sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
+  if (Array.isArray(D.missions)) {          // le serveur Espace Pro gère les missions : source unique
+    MI.mode = 'ep'; MI.list = D.missions;
+    const loc = LS.get('missions', []).filter(m => !D.missions.some(x => x.Id === m.Id));
+    if (loc.length) { try { for (const m of loc) MI.list.push(await epCall('enregistrerMission', [m])); LS.set('missionsCopieLocale', LS.get('missions', [])); LS.set('missions', []); toast(loc.length + ' mission(s) copiée(s) dans Espace Pro'); } catch (e) {} }
+  }
+  miSummary(); if ($('dlgProj').open) miRender();
+}
+function miSummary() {
+  const t = today(), wk = iso(new Date(Date.now() + 7 * 864e5)), act = MI.list.filter(m => miStage(m) < 4);
+  const due = act.filter(m => m.Echeance && m.Echeance <= wk).length;
+  state.mi = act.length ? (due ? `<b>${due} mission${due > 1 ? 's' : ''}</b> à rendre d'ici 7 jours` : `${act.length} mission${act.length > 1 ? 's' : ''} en cours`) : null;
+  summary();
+}
+function dueHtml(d) {
+  if (!d) return '<div class="due muted">sans échéance</div>';
+  const dd = parseIso(d), n = Math.round((dd - parseIso(today())) / 864e5);
+  const lbl = dd.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' });
+  return `<div class="due ${n < 0 ? 'late' : n <= 3 ? 'soon' : ''}"><b>${n < 0 ? 'retard ' + (-n) + ' j' : n === 0 ? 'aujourd\'hui' : 'J-' + n}</b>${lbl}</div>`;
+}
+const stepsHtml = (cur, attr) => `<div class="steps">${STAGES.map((s, i) => attr ? `<button data-${attr}="${i}" class="${i < cur ? 'on' : i === cur ? 'cur' : ''}" title="${s}">${s}</button>` : `<span class="${i < cur ? 'on' : i === cur ? 'cur' : ''}">${s}</span>`).join('')}</div>`;
+function miRow(m) {
+  const lv = m.Livrables || [], cur = miStage(m), ok = lv.filter(l => +l.Etape === 4).length;
+  return `<div class="mi" data-id="${esc(m.Id)}"><div class="who"><small>${esc(m.Client)}</small><b>${esc(m.Titre)}</b>${lv.length ? `<div class="prog"><i style="width:${ok / lv.length * 100}%"></i></div><small>${ok}/${lv.length} livrés</small>` : ''}</div>
+    ${lv.length ? stepsHtml(cur) : stepsHtml(cur, 'st')}${dueHtml(m.Echeance)}
+    <div class="acts2">${lv.length ? '<button class="btn" data-tog title="Voir les livrables">▾</button>' : ''}<button class="btn" data-ed title="Modifier">✎</button></div>
+    ${lv.length ? `<div class="lv">${lv.map(l => `<div class="row2" data-lv="${esc(l.Id)}"><span>${esc(l.Nom)}</span>${stepsHtml(+l.Etape || 0, 'ls')}</div>`).join('')}</div>` : ''}</div>`;
+}
+function miRender() {
+  $('miSrc').innerHTML = (MI.mode === 'ep' ? 'Enregistré dans Espace Pro (Drive) : visible aussi sur ton iPhone.' : 'Pour l\'instant enregistré sur ce PC uniquement.') + ' Clients lus dans Espace Pro' + (MI.clients.length ? ` (${MI.clients.length}).` : ' (relie Espace Pro dans ⚙ Réglages).');
+  const t = today(), open = [...document.querySelectorAll('#miList .mi.open')].map(x => x.dataset.id);
+  const sorted = MI.list.slice().sort((a, b) => (a.Echeance || '9999').localeCompare(b.Echeance || '9999'));
+  const act = sorted.filter(m => miStage(m) < 4), late = act.filter(m => m.Echeance && m.Echeance < t), rest = act.filter(m => !(m.Echeance && m.Echeance < t)), done = sorted.filter(m => miStage(m) === 4);
+  $('miList').innerHTML = (act.length ? '' : '<div class="empty">Aucune mission en cours. Ajoute la première avec « + Nouvelle mission ».</div>')
+    + (late.length ? '<div class="grp">En retard</div>' + late.map(miRow).join('') : '')
+    + (rest.length ? '<div class="grp">À venir</div>' + rest.map(miRow).join('') : '')
+    + (done.length ? `<details class="done"><summary>Livrées (${done.length})</summary>${done.map(miRow).join('')}</details>` : '');
+  open.forEach(id => { const r = document.querySelector(`#miList .mi[data-id="${CSS.escape(id)}"]`); if (r) r.classList.add('open'); });
+}
+async function miPersist(m) {
+  m.Modifie = new Date().toISOString();
+  if (MI.mode === 'ep') m = await epCall('enregistrerMission', [m]);
+  const i = MI.list.findIndex(x => x.Id === m.Id); if (i >= 0) MI.list[i] = m; else MI.list.push(m);
+  if (MI.mode !== 'ep') LS.set('missions', MI.list);
+  miSummary(); miRender();
+}
+$('projBtn').addEventListener('click', () => { miRender(); $('dlgProj').showModal(); });
+$('miList').addEventListener('click', async e => {
+  const row = e.target.closest('.mi'); if (!row) return;
+  const m = MI.list.find(x => x.Id === row.dataset.id); if (!m) return;
+  if (e.target.closest('[data-tog]')) { row.classList.toggle('open'); return; }
+  if (e.target.closest('[data-ed]')) { miEdit(m); return; }
+  const st = e.target.closest('[data-st]'), ls = e.target.closest('[data-ls]');
+  if (!st && !ls) return;
+  const copy = JSON.parse(JSON.stringify(m));
+  if (st) copy.Etape = +st.dataset.st;
+  else { const l = copy.Livrables.find(x => x.Id === ls.closest('[data-lv]').dataset.lv); if (l) l.Etape = +ls.dataset.ls; }
+  try { await miPersist(copy); if (miStage(copy) === 4 && miStage(m) < 4) toast('Mission livrée 🎉'); } catch (err) { toast('Échec : ' + err.message); }
+});
+let miCur = null;
+function miEdit(m) {
+  miCur = m || null;
+  $('miClients').innerHTML = MI.clients.map(c => `<option value="${esc(c.nom)}">`).join('');
+  $('miClientHelp').textContent = MI.clients.length ? 'Liste tirée d\'Espace Pro (clients gagnés et recettes).' : 'Espace Pro pas relié : aucun client à proposer.';
+  $('miTitle').textContent = m ? 'Modifier la mission' : 'Nouvelle mission';
+  $('miClient').value = m ? m.Client : ''; $('miName').value = m ? m.Titre : ''; $('miDue').value = m ? m.Echeance || '' : '';
+  $('miStage').value = m ? (+m.Etape || 0) : 0; $('miLv').value = m ? (m.Livrables || []).map(l => l.Nom).join('\n') : '';
+  $('miDel').style.display = m ? '' : 'none'; $('dlgMi').showModal();
+}
+$('miNew').addEventListener('click', () => miEdit(null));
+$('miGen').addEventListener('click', () => { const n = Math.min(100, +$('miGenN').value || 0), p = $('miGenP').value.trim() || 'Livrable'; if (n > 0) $('miLv').value = Array.from({ length: n }, (_, i) => p + ' ' + (i + 1)).join('\n'); });
+$('miSave').addEventListener('click', async () => {
+  const client = $('miClient').value.trim(), titre = $('miName').value.trim();
+  if (!client || !titre) { toast('Client et mission obligatoires'); return; }
+  const old = miCur ? miCur.Livrables || [] : [], c = MI.clients.find(x => x.nom.toLowerCase() === client.toLowerCase());
+  const lv = $('miLv').value.split('\n').map(s => s.trim()).filter(Boolean).map(nom => { const o = old.find(l => l.Nom === nom); return o ? o : { Id: uid(), Nom: nom, Etape: +$('miStage').value || 0 }; });
+  const m = Object.assign({}, miCur || { Id: uid(), Cree: new Date().toISOString() }, { Client: c ? c.nom : client, ClientId: c ? c.id : '', Titre: titre, Echeance: $('miDue').value, Etape: +$('miStage').value || 0, Livrables: lv });
+  $('miSave').disabled = true;
+  try { await miPersist(m); $('dlgMi').close(); toast('Mission enregistrée'); } catch (e) { toast('Échec : ' + e.message); }
+  $('miSave').disabled = false;
+});
+$('miDel').addEventListener('click', async () => {
+  if (!miCur) return;
+  if ($('miDel').dataset.armed !== miCur.Id) { $('miDel').dataset.armed = miCur.Id; $('miDel').textContent = 'Confirmer la suppression ?'; return; }
+  delete $('miDel').dataset.armed; $('miDel').textContent = 'Supprimer';
+  try { if (MI.mode === 'ep') await epCall('supprimerMission', [miCur.Id]); MI.list = MI.list.filter(x => x.Id !== miCur.Id); if (MI.mode !== 'ep') LS.set('missions', MI.list); $('dlgMi').close(); miSummary(); miRender(); toast('Mission supprimée'); }
+  catch (e) { toast('Échec : ' + e.message); }
+});
+$('dlgMi').addEventListener('close', () => { delete $('miDel').dataset.armed; $('miDel').textContent = 'Supprimer'; });
+miSummary();
 
 function loadAll() { loadWeather(); loadStats(); loadPosts(); loadIgPerso(); showLi(); loadPro(); loadVy(); }
 $('refresh').addEventListener('click', () => { loadAll(); toast('Actualisé'); });
