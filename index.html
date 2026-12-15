@@ -7,6 +7,7 @@
 <meta name="theme-color" content="#FF6A2B">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="tournage/planche.css">
 <style>
 @font-face{font-family:"Shrikhand";src:url("fonts/shrikhand-latin-400-normal.woff2") format("woff2");font-display:swap}
 @font-face{font-family:"DM Sans";src:url("fonts/dm-sans-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
@@ -918,7 +919,7 @@ details.done summary{cursor:pointer;font-weight:700;margin-top:18px}
   <section class="card hero">
     <div class="sun"></div>
     <div class="top"><span class="pill">☀ Home Studio</span><span class="pill" id="momentPill">…</span>
-      <div class="tools"><button class="btn" id="projBtn" title="Projets en cours">🎬 <span>Projets</span></button><button class="btn" id="shootBtn" title="Check-list avant tournage">☑ <span id="shootLbl">Tournage</span></button><button class="btn" id="fsBtn" title="Plein écran (touche F)">⛶ <span>Plein écran</span></button><button class="btn" id="refresh" title="Actualiser">↻</button><button class="btn" id="openCfg" title="Réglages">⚙</button></div></div>
+      <div class="tools"><button class="btn" id="projBtn" title="Projets en cours">🎬 <span>Projets</span></button><button class="btn" id="shootBtn" title="Dossiers de tournage (planche, storyboard, shotlist) et check-list">🎬 <span id="shootLbl">Tournage</span></button><button class="btn" id="fsBtn" title="Plein écran (touche F)">⛶ <span>Plein écran</span></button><button class="btn" id="refresh" title="Actualiser">↻</button><button class="btn" id="openCfg" title="Réglages">⚙</button></div></div>
     <div><h1 class="disp" id="greet">Salut Alex !</h1><p class="sub" id="summary">Chargement de ta journée…</p></div>
   </section>
 
@@ -997,7 +998,9 @@ details.done summary{cursor:pointer;font-weight:700;margin-top:18px}
   <div class="help">Avec des livrables, chacun a sa propre étape et la mission suit le plus en retard.</div>
   <div class="acts"><button class="btn big" id="miDel" style="margin-right:auto">Supprimer</button><button class="btn big" data-close>Annuler</button><button class="btn big" id="miSave" style="background:var(--teal);color:var(--cream)">Enregistrer</button></div></dialog>
 
-<dialog id="dlgShoot"><div class="dh"><h2 class="disp">Avant tournage</h2><span class="sp"></span><button class="btn big" data-close>Fermer ✕</button></div>
+<dialog id="dlgTour" aria-label="Tournage"><div class="dh"><h2>Tournage</h2><span class="sp"></span><button class="pl-btn" data-close>Fermer ✕</button></div><div id="tourBar"></div><div id="tourBody"></div></dialog>
+
+<dialog id="dlgShoot"><div class="dh"><h2 class="disp">Avant tournage</h2><span class="sp"></span><button class="btn big" id="shootDossiers" title="Dossier de tournage : planche, storyboard, shotlist, génération par Claude">🎬 Dossiers</button><button class="btn big" data-close>Fermer ✕</button></div>
   <div class="db"><div class="shootev" id="shootEv"></div>
     <div class="shootbar"><div class="prog"><i id="shootProg"></i></div><b id="shootCount">0/0</b></div>
     <div id="shootList"></div><div id="shootOk"></div>
@@ -1024,6 +1027,10 @@ details.done summary{cursor:pointer;font-weight:700;margin-top:18px}
   <label for="cPlaf">Plafond annuel micro-entreprise (€)</label><input id="cPlaf" type="number" min="1000"><div class="help">Vérifie le montant de l'année sur urssaf.fr.</div>
   <div class="acts"><button class="btn big" data-close>Annuler</button><button class="btn big" id="saveCfg" style="background:var(--orange)">Enregistrer</button></div></dialog>
 
+<script src="tournage/eyecandy.js"></script>
+<script src="tournage/exemple.js"></script>
+<script src="tournage/claude.js"></script>
+<script src="tournage/planche.js"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -1356,7 +1363,9 @@ function shootFromData(D) {
   } else if (ck.key && !ck.end) { ck.key = ''; ckSave(); }
   shootBtnState(); summary();
 }
-$('shootBtn').addEventListener('click', () => { ckRender(); $('dlgShoot').showModal(); });
+$('shootBtn').addEventListener('click', () => { if (window.ouvrirTournage) ouvrirTournage(); else { ckRender(); $('dlgShoot').showModal(); } });
+$('shootDossiers').addEventListener('click', () => { $('dlgShoot').close(); if (window.ouvrirTournage) ouvrirTournage(); });
+window.TOURNAGE_PROCHAIN = () => ck && ck.key ? { client: '', date: (ck.when || '') , lieu: '', titre: ck.title } : null;
 $('shootList').addEventListener('click', e => {
   const rm = e.target.closest('[data-rm]');
   if (rm) { ckList = ckList.filter(x => x.id !== rm.dataset.rm); LS.set('shootList', ckList); delete ck.done[rm.dataset.rm]; ckSave(); ckRender(); return; }
