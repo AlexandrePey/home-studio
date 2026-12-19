@@ -607,6 +607,26 @@ window.HS_SYNC = (function () {
   function ep() { return window.HS_LIVE && window.HS_LIVE.epCall; }
   function snap() { var o = {}; KEYS.forEach(function (k) { var v = localStorage.getItem(k); if (v != null) o[k] = v; }); return o; }
   function sig(o) { var s = JSON.stringify(o), h = 5381; for (var i = 0; i < s.length; i++) h = (h * 33 + s.charCodeAt(i)) | 0; return String(h >>> 0) + ':' + s.length; }
+  function js(x) { try { return x == null ? null : JSON.parse(x); } catch (e) { return null; } }
+  function union(a, b) { var out = (b || []).slice(), ids = {}; out.forEach(function (x) { if (x && x.id != null) ids[x.id] = 1; }); (a || []).forEach(function (x) { if (!(x && x.id != null && ids[x.id])) out.push(x); }); return out; }
+  // a = ce PC (nouveau venu), b = la version déjà synchronisée par l'autre PC.
+  function fusion(k, a, b) {
+    if (b == null) return a; if (a == null) return b;
+    var A = js(a), B = js(b);
+    if (k === 'hs.local.state' && A && B) {
+      var o = Object.assign({}, A, B);
+      o.kept = union(A.kept, B.kept);
+      o.rules = Object.assign({}, A.rules || {}, B.rules || {});
+      o.missions = union(A.missions, B.missions);
+      var done = {}; o.kept.forEach(function (x) { done[x.id] = 1; });
+      o.pending = union(A.pending, B.pending).filter(function (x) { return !done[x.id]; });
+      return JSON.stringify(o);
+    }
+    if (k === 'hs.fac.vus' && A && B) return JSON.stringify(Object.assign({}, A, B));
+    if (k === 'hs.maquette.dossiers' && Array.isArray(A) && Array.isArray(B)) return JSON.stringify(union(A, B));
+    if (k === 'hs.fac.last') return String(Math.max(+a || 0, +b || 0));
+    return b.length >= a.length ? b : a;
+  }
   function apply(r) {
     window.HS_NOSAVE = true;
     KEYS.forEach(function (k) { if (r.keys[k] == null) localStorage.removeItem(k); else localStorage.setItem(k, r.keys[k]); });
@@ -629,7 +649,7 @@ window.HS_SYNC = (function () {
       if (r && r.t && r.keys && !lt) {
         // Première synchro de ce PC : on fusionne, en gardant pour chaque élément la version la plus complète.
         var loc = snap(), m = {}, diff = false;
-        KEYS.forEach(function (k) { var a = loc[k], b = r.keys[k]; var v = (b != null && (a == null || b.length > a.length)) ? b : a; if (v != null) m[k] = v; if (v !== a) diff = true; });
+        KEYS.forEach(function (k) { var a = loc[k], b = r.keys[k]; var v = fusion(k, a, b); if (v != null) m[k] = v; if (v !== a) diff = true; });
         if (diff) { window.HS_NOSAVE = true; KEYS.forEach(function (k) { if (m[k] != null) localStorage.setItem(k, m[k]); }); }
         localStorage.setItem(KT, String(r.t)); localStorage.setItem(KS, 'fusion');
         if (diff) { location.reload(); return; }
