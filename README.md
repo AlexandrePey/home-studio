@@ -7,5 +7,6 @@ Tableau de bord personnel d'Alex (PC), style rétro 70s.
 - Bouton « 🎬 Tournage » : fenêtre plein écran avec le dossier de tournage façon planche (brief, outline par scène, plans en colonnes avec croquis, look & feel, matériel), modèles Storyboard et Shotlist, galerie de modèles, et lien vers la check-list. « + Nouveau dossier » : Claude (`claude-sonnet-5-5`, code dans `tournage/`) remplit la planche à partir d'un court formulaire, avec uniquement les LUT et le matériel déclarés, et une référence Eyecandy par plan (liens vers eyecannndy.com, aucune image copiée). Dossiers enregistrés dans le navigateur du PC ; la clé API Claude se colle dans « ⚙ Claude » et reste dans ce navigateur.
 - `data/today.json` et `data/stats.json` : écrits chaque matin par une tâche planifiée Claude à partir de Metricool (publications du jour, abonnés Instagram @seqnce_studio et YouTube).
 - Les clés (Espace Pro, Instagram) restent dans le navigateur du PC (Réglages), jamais dans ce dépôt.
+- `dashboard/` : le dashboard Bordeaux crème (copie de l'artifact Claude « Home Studio · dashboard »), installable comme appli Windows. La génération des dossiers utilise la clé Claude collée dans « ⚙ Claude » du hub.
 
-En ligne : https://alexandrepey.github.io/home-studio/
+En ligne : https://alexandrepey.github.io/home-studio/ · dashboard : https://alexandrepey.github.io/home-studio/dashboard/
