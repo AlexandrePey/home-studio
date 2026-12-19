@@ -12,6 +12,39 @@
   window.addEventListener('load', function () { setTimeout(function () { document.open(); document.write(t); document.close(); }, 0); });
 })();
 </script>
+<script>
+/* Mise à jour immédiate : demande à GitHub la dernière version publiée (sans attendre le cache de 5 min), puis recharge si elle a changé. */
+(function () {
+  var REPO = 'AlexandrePey/home-studio', BR = 'app-windows', K = 'hs.app.code', KV = 'hs.app.ver', KS = 'hs.app.sha', last = 0;
+  function hash(s) { var h = 5381; for (var i = 0; i < s.length; i++) h = (h * 33 + s.charCodeAt(i)) | 0; return String(h >>> 0) + ':' + s.length; }
+  function ok(t) { return t && t.length > 50000 && t.indexOf('HS_LIVE') > 0 && t.indexOf('mountDC(') > 0; }
+  function get(url) { return fetch(url, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }); }
+  // Le lanceur installé lit une copie GitHub qui peut avoir 5 min de retard : on l'empêche de remettre une version plus ancienne.
+  var KG = 'hs.app.good', own = false, set0 = window.__hsSet0 || (window.__hsSet0 = Storage.prototype.setItem);
+  Storage.prototype.setItem = function (k, v) {
+    if (!own && k === K && this === window.localStorage) {
+      try { var g = JSON.parse(localStorage.getItem(KG) || 'null'); if (g && Date.now() - g.t < 15 * 60000 && hash(String(v)) !== g.h) return; } catch (e) {}
+    }
+    return set0.call(this, k, v);
+  };
+  function check() {
+    if (Date.now() - last < 60000) return; last = Date.now();
+    get('https://api.github.com/repos/' + REPO + '/commits/' + BR + '?t=' + Date.now()).then(function (j) {
+      var sha = JSON.parse(j).sha; if (!sha || sha === localStorage.getItem(KS)) return;
+      return get('https://raw.githubusercontent.com/' + REPO + '/' + sha + '/app.html').then(function (t) {
+        if (!ok(t)) return;
+        try { localStorage.setItem(KS, sha); } catch (e) {}
+        if (hash(t) === hash(localStorage.getItem(K) || '')) { try { localStorage.setItem(KG, JSON.stringify({ h: hash(t), t: Date.now() })); } catch (e) {} return; }
+        own = true; try { localStorage.setItem(K, t); localStorage.setItem(KV, hash(t)); localStorage.setItem(KG, JSON.stringify({ h: hash(t), t: Date.now() })); } catch (e) { own = false; return; } own = false;
+        location.reload();
+      });
+    }).catch(function () {});
+  }
+  window.addEventListener('load', function () { setTimeout(check, 1500); });
+  window.addEventListener('focus', check);
+  setInterval(check, 10 * 60000);
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Home Studio · dashboard</title>
 <link rel="icon" href="icon-192.png">
