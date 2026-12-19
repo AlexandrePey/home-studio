@@ -548,7 +548,7 @@ window.HS_FAC = (function () {
   function classify(c, f, cat) {
     if (cat === 'skip') { marquer(f.id, 'skip'); c.setState({ pending: (c.state.pending || []).filter(function (x) { return x.id !== f.id; }) }); return; }
     msg = 'Classement de « ' + f.name + ' »…'; rerender(c);
-    classer(c, f, cat).then(function () { msg = '« ' + f.name + ' » rangée dans Drive › Factures › ' + (cat === 'pro' ? 'Pro' : 'Perso') + '.'; rerender(c); },
+    classer(c, f, cat).then(function () { msg = '« ' + f.name + ' » rangée dans Drive › Facture ' + (cat === 'pro' ? 'Pro' : 'Perso') + '.'; rerender(c); },
       function (e) { msg = 'Classement impossible : ' + e.message; rerender(c); });
   }
   function cleanPending(p) { return (p || []).filter(function (x) { return !x.file; }); }
