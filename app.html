@@ -2,6 +2,16 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<script>
+/* Lanceur : si l'app a été écrite pendant le chargement du lanceur (copie gardée sur le PC), on la réaffiche proprement. */
+(function () {
+  var l = document.getElementById('l'); if (!l) return;
+  var t = null; try { t = localStorage.getItem('hs.app.code'); } catch (e) {}
+  if (!t) return;
+  document.write('<plaintext style="display:none">');
+  window.addEventListener('load', function () { setTimeout(function () { document.open(); document.write(t); document.close(); }, 0); });
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Home Studio · dashboard</title>
 <link rel="icon" href="icon-192.png">
