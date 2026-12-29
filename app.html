@@ -541,7 +541,7 @@ window.HS_XFER = (function () {
 /* Factures : recherche Gmail + classement Drive via l'Espace Pro, règles par fournisseur. */
 window.HS_FAC = (function () {
   var VUS = 'hs.fac.vus', LAST = 'hs.fac.last', DATA = 'hs.fac.data';
-  var found = [], busy = false, msg = '', files = {};
+  var found = [], busy = false, msg = '', base = '', files = {};
   try { found = JSON.parse(localStorage.getItem(DATA) || '[]'); } catch (e) {}
   function ep() { return window.HS_LIVE && window.HS_LIVE.epCall; }
   function vus() { try { return JSON.parse(localStorage.getItem(VUS) || '{}'); } catch (e) { return {}; } }
@@ -557,23 +557,35 @@ window.HS_FAC = (function () {
     var p = it.file ? call('importerFacture', [it.nom, it.b64, it.type, cat]) : call('classerFacture', [it.mid, it.i, cat]);
     return p.then(function (r) {
       marquer(it.id, cat);
-      var kept = (c.state.kept || []).filter(function (k) { return k.id !== it.id; }).concat([{ id: it.id, name: r.nom, cat: cat, date: fr(it.date), src: it.file ? 'Import · Drive' : 'Gmail · Drive', url: r.url }]);
+      var kept = [{ id: it.id, name: r.nom, cat: cat, date: fr(it.date), src: it.file ? 'Import · Drive' : 'Gmail · Drive', url: r.url }].concat((c.state.kept || []).filter(function (k) { return k.id !== it.id; }));
       c.setState({ kept: kept, pending: (c.state.pending || []).filter(function (x) { return x.id !== it.id; }) });
     });
   }
+  var enCours = {}, auto_ = { n: 0, ko: 0, noms: [] };
   function applyRules(c) {
     var rules = c.state.rules || {}, v = vus(), pend = (c.state.pending || []).slice(), todo = [];
     items().forEach(function (it) {
       if (v[it.id]) return; var r = rules[it.fournisseur];
       if (r === 'skip') { marquer(it.id, 'skip'); pend = pend.filter(function (x) { return x.id !== it.id; }); return; }
-      if (r === 'pro' || r === 'perso') { todo.push([it, r]); return; }
+      if (r === 'pro' || r === 'perso') { if (!enCours[it.id]) { enCours[it.id] = 1; it.auto = true; todo.push([it, r]); } return; }
       if (!pend.some(function (x) { return x.id === it.id; })) pend.push(it);
     });
     pend = pend.filter(function (x) { return x.file || !v[x.id]; });
     c.setState({ pending: pend });
-    var n = 0, chain = Promise.resolve();
-    todo.forEach(function (t) { chain = chain.then(function () { return classer(c, t[0], t[1]).then(function () { n++; }, function () {}); }); });
-    return chain.then(function () { if (n) { msg = n + ' facture' + (n > 1 ? 's' : '') + ' classée' + (n > 1 ? 's' : '') + ' automatiquement dans Drive.'; rerender(c); } });
+    var chain = Promise.resolve();
+    todo.forEach(function (t) { chain = chain.then(function () {
+      return classer(c, t[0], t[1]).then(function () { auto_.n++; if (auto_.noms.indexOf(t[0].fournisseur) < 0) auto_.noms.push(t[0].fournisseur); delete enCours[t[0].id]; }, function () {
+        // Échec du classement auto : la facture reste visible dans « à valider » au lieu de disparaître.
+        auto_.ko++; enCours[t[0].id] = 'echec'; // pas de nouvel essai auto avant la prochaine recherche
+        if (!(c.state.pending || []).some(function (x) { return x.id === t[0].id; })) c.setState({ pending: (c.state.pending || []).concat([t[0]]) });
+      }); }); });
+    return chain.then(function () {
+      var pend = (c.state.pending || []).filter(function (x) { return !x.file; }).length, parts = [], n = auto_.n, ko = auto_.ko;
+      if (n) parts.push(n + ' nouvelle' + (n > 1 ? 's' : '') + ' facture' + (n > 1 ? 's' : '') + ' rangée' + (n > 1 ? 's' : '') + ' automatiquement dans Drive (' + auto_.noms.join(', ') + ')');
+      if (ko) parts.push(ko + ' classement' + (ko > 1 ? 's' : '') + ' automatique' + (ko > 1 ? 's' : '') + ' en échec, à valider à la main');
+      if (pend) parts.push(pend + ' à valider');
+      if (parts.length) { msg = (base ? base + ' · ' : '') + parts.join(' · ') + '.'; rerender(c); }
+    });
   }
   function search(c, silent) {
     var call = ep(); if (!call || !localStorage.getItem('hs.local.ep')) { msg = 'Relie d’abord l’Espace Pro dans ⚙ Réglages.'; c.setState({ gmailDone: true }); return Promise.resolve(); }
@@ -581,6 +593,7 @@ window.HS_FAC = (function () {
     return call('facturesGmail', [60]).then(function (r) {
       found = r.factures || []; try { localStorage.setItem(DATA, JSON.stringify(found)); localStorage.setItem(LAST, String(Date.now())); } catch (e) {}
       busy = false; var nr = reste().length; msg = !found.length ? 'Aucune facture trouvée sur 60 jours.' : (nr ? nr + ' nouvelle' + (nr > 1 ? 's' : '') + ' pièce' + (nr > 1 ? 's' : '') + ' à traiter' : 'Tout est déjà rangé') + ' · ' + items().length + ' trouvée' + (items().length > 1 ? 's' : '') + ' sur 60 jours · ' + r.recherche.slice(11);
+      base = msg; auto_ = { n: 0, ko: 0, noms: [] }; Object.keys(enCours).forEach(function (k) { if (enCours[k] === 'echec') delete enCours[k]; });
       c.setState({ gmailDone: true }); return applyRules(c);
     }, function (e) { busy = false; msg = /Action inconnue/.test(e.message) ? 'Le serveur Espace Pro n’a pas encore la recherche de factures.' : 'Recherche impossible : ' + e.message; rerender(c); });
   }
